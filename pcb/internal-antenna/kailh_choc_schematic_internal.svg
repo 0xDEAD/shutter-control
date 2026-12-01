@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="690" viewBox="0 0 1040 690">
+  <title>Jarolift 6-Button Shutter Controller — Internal-Antenna Variant Schematic</title>
+  <rect width="1040" height="690" fill="#0f172a"/>
+  <style>
+    .title { font: bold 18px ui-monospace, monospace; fill: #f8fafc; }
+    .sub   { font: 12px ui-monospace, monospace; fill: #94a3b8; }
+    .blk   { fill: #1e293b; stroke: #475569; stroke-width: 2; rx: 6; }
+    .hdr   { font: bold 13px ui-monospace, monospace; fill: #f8fafc; }
+    .pin   { font: 11px ui-monospace, monospace; fill: #cbd5e1; }
+    .net   { font: bold 11px ui-monospace, monospace; }
+    .w_btn { stroke: #38bdf8; stroke-width: 2; fill: none; }
+    .w_gnd { stroke: #22c55e; stroke-width: 2.5; fill: none; }
+  </style>
+  <text x="30" y="34" class="title">Jarolift 433 MHz Smart Shutter Controller — Internal-Antenna Variant Schematic</text>
+  <text x="30" y="54" class="sub">ESP32-S2 Mini on Right (2.4 GHz Copper Rubout) · E07-M1101D-SMA on Left (Internal Stubby in PCB Notch) · 6× Kailh Choc V1</text>
+  <rect x="360" y="95" width="260" height="390" class="blk"/>
+  <text x="490" y="122" text-anchor="middle" class="hdr">U1: Wemos ESP32-S2 Mini</text>
+  <text x="490" y="139" text-anchor="middle" class="sub">Outer 2×1×8 Rows (J2 &amp; J3)</text>
+  <circle cx="360" cy="175" r="4.5" fill="#64748b"/>
+  <text x="372" y="179" class="pin">EN</text>
+  <line x1="360" y1="175" x2="310" y2="175" stroke="#64748b" stroke-width="2"/>
+  <text x="304" y="179" text-anchor="end" class="net" fill="#64748b">NC</text>
+  <circle cx="360" cy="213" r="4.5" fill="#38bdf8"/>
+  <text x="372" y="217" class="pin">GPIO3</text>
+  <line x1="360" y1="213" x2="310" y2="213" stroke="#38bdf8" stroke-width="2"/>
+  <text x="304" y="217" text-anchor="end" class="net" fill="#38bdf8">SW6</text>
+  <circle cx="360" cy="251" r="4.5" fill="#f59e0b"/>
+  <text x="372" y="255" class="pin">GPIO5</text>
+  <line x1="360" y1="251" x2="310" y2="251" stroke="#f59e0b" stroke-width="2"/>
+  <text x="304" y="255" text-anchor="end" class="net" fill="#f59e0b">CC_GDO2</text>
+  <circle cx="360" cy="289" r="4.5" fill="#f59e0b"/>
+  <text x="372" y="293" class="pin">GPIO7</text>
+  <line x1="360" y1="289" x2="310" y2="289" stroke="#f59e0b" stroke-width="2"/>
+  <text x="304" y="293" text-anchor="end" class="net" fill="#f59e0b">CC_MOSI</text>
+  <circle cx="360" cy="327" r="4.5" fill="#f59e0b"/>
+  <text x="372" y="331" class="pin">GPIO9</text>
+  <line x1="360" y1="327" x2="310" y2="327" stroke="#f59e0b" stroke-width="2"/>
+  <text x="304" y="331" text-anchor="end" class="net" fill="#f59e0b">CC_GDO0</text>
+  <circle cx="360" cy="365" r="4.5" fill="#f59e0b"/>
+  <text x="372" y="369" class="pin">GPIO11</text>
+  <line x1="360" y1="365" x2="310" y2="365" stroke="#f59e0b" stroke-width="2"/>
+  <text x="304" y="369" text-anchor="end" class="net" fill="#f59e0b">CC_SCK</text>
+  <circle cx="360" cy="403" r="4.5" fill="#f59e0b"/>
+  <text x="372" y="407" class="pin">GPIO12</text>
+  <line x1="360" y1="403" x2="310" y2="403" stroke="#f59e0b" stroke-width="2"/>
+  <text x="304" y="407" text-anchor="end" class="net" fill="#f59e0b">CC_MISO</text>
+  <circle cx="360" cy="441" r="4.5" fill="#ef4444"/>
+  <text x="372" y="445" class="pin">3V3</text>
+  <line x1="360" y1="441" x2="310" y2="441" stroke="#ef4444" stroke-width="2"/>
+  <text x="304" y="445" text-anchor="end" class="net" fill="#ef4444">3V3</text>
+  <circle cx="620" cy="175" r="4.5" fill="#38bdf8"/>
+  <text x="608" y="179" text-anchor="end" class="pin">GPIO39</text>
+  <line x1="620" y1="175" x2="670" y2="175" stroke="#38bdf8" stroke-width="2"/>
+  <text x="676" y="179" class="net" fill="#38bdf8">SW3</text>
+  <circle cx="620" cy="213" r="4.5" fill="#38bdf8"/>
+  <text x="608" y="217" text-anchor="end" class="pin">GPIO37</text>
+  <line x1="620" y1="213" x2="670" y2="213" stroke="#38bdf8" stroke-width="2"/>
+  <text x="676" y="217" class="net" fill="#38bdf8">SW1</text>
+  <circle cx="620" cy="251" r="4.5" fill="#38bdf8"/>
+  <text x="608" y="255" text-anchor="end" class="pin">GPIO35</text>
+  <line x1="620" y1="251" x2="670" y2="251" stroke="#38bdf8" stroke-width="2"/>
+  <text x="676" y="255" class="net" fill="#38bdf8">SW2</text>
+  <circle cx="620" cy="289" r="4.5" fill="#38bdf8"/>
+  <text x="608" y="293" text-anchor="end" class="pin">GPIO33</text>
+  <line x1="620" y1="289" x2="670" y2="289" stroke="#38bdf8" stroke-width="2"/>
+  <text x="676" y="293" class="net" fill="#38bdf8">SW5</text>
+  <circle cx="620" cy="327" r="4.5" fill="#38bdf8"/>
+  <text x="608" y="331" text-anchor="end" class="pin">GPIO18</text>
+  <line x1="620" y1="327" x2="670" y2="327" stroke="#38bdf8" stroke-width="2"/>
+  <text x="676" y="331" class="net" fill="#38bdf8">SW4</text>
+  <circle cx="620" cy="365" r="4.5" fill="#f59e0b"/>
+  <text x="608" y="369" text-anchor="end" class="pin">GPIO16</text>
+  <line x1="620" y1="365" x2="670" y2="365" stroke="#f59e0b" stroke-width="2"/>
+  <text x="676" y="369" class="net" fill="#f59e0b">CC_CSN</text>
+  <circle cx="620" cy="403" r="4.5" fill="#22c55e"/>
+  <text x="608" y="407" text-anchor="end" class="pin">GND</text>
+  <line x1="620" y1="403" x2="670" y2="403" stroke="#22c55e" stroke-width="2"/>
+  <text x="676" y="407" class="net" fill="#22c55e">GND</text>
+  <circle cx="620" cy="441" r="4.5" fill="#f97316"/>
+  <text x="608" y="445" text-anchor="end" class="pin">VBUS</text>
+  <line x1="620" y1="441" x2="670" y2="441" stroke="#f97316" stroke-width="2"/>
+  <text x="676" y="445" class="net" fill="#f97316">5V</text>
+  <rect x="35" y="95" width="205" height="310" class="blk"/>
+  <text x="137" y="122" text-anchor="middle" class="hdr">U2: E07-M1101D-SMA</text>
+  <text x="137" y="139" text-anchor="middle" class="sub">TI CC1101 · 433 MHz · 3.3V</text>
+  <circle cx="240" cy="170" r="4" fill="#22c55e"/>
+  <text x="228" y="174" text-anchor="end" class="pin">1: GND</text>
+  <line x1="240" y1="170" x2="262" y2="170" stroke="#22c55e" stroke-width="2"/>
+  <text x="268" y="174" class="net" fill="#22c55e">GND</text>
+  <circle cx="240" cy="198" r="4" fill="#ef4444"/>
+  <text x="228" y="202" text-anchor="end" class="pin">2: VCC</text>
+  <line x1="240" y1="198" x2="262" y2="198" stroke="#ef4444" stroke-width="2"/>
+  <text x="268" y="202" class="net" fill="#ef4444">3V3</text>
+  <circle cx="240" cy="226" r="4" fill="#f59e0b"/>
+  <text x="228" y="230" text-anchor="end" class="pin">3: GDO0</text>
+  <line x1="240" y1="226" x2="262" y2="226" stroke="#f59e0b" stroke-width="2"/>
+  <text x="268" y="230" class="net" fill="#f59e0b">CC_GDO0</text>
+  <circle cx="240" cy="254" r="4" fill="#f59e0b"/>
+  <text x="228" y="258" text-anchor="end" class="pin">4: CSN</text>
+  <line x1="240" y1="254" x2="262" y2="254" stroke="#f59e0b" stroke-width="2"/>
+  <text x="268" y="258" class="net" fill="#f59e0b">CC_CSN</text>
+  <circle cx="240" cy="282" r="4" fill="#f59e0b"/>
+  <text x="228" y="286" text-anchor="end" class="pin">5: SCK</text>
+  <line x1="240" y1="282" x2="262" y2="282" stroke="#f59e0b" stroke-width="2"/>
+  <text x="268" y="286" class="net" fill="#f59e0b">CC_SCK</text>
+  <circle cx="240" cy="310" r="4" fill="#f59e0b"/>
+  <text x="228" y="314" text-anchor="end" class="pin">6: MOSI</text>
+  <line x1="240" y1="310" x2="262" y2="310" stroke="#f59e0b" stroke-width="2"/>
+  <text x="268" y="314" class="net" fill="#f59e0b">CC_MOSI</text>
+  <circle cx="240" cy="338" r="4" fill="#f59e0b"/>
+  <text x="228" y="342" text-anchor="end" class="pin">7: MISO</text>
+  <line x1="240" y1="338" x2="262" y2="338" stroke="#f59e0b" stroke-width="2"/>
+  <text x="268" y="342" class="net" fill="#f59e0b">CC_MISO</text>
+  <circle cx="240" cy="366" r="4" fill="#f59e0b"/>
+  <text x="228" y="370" text-anchor="end" class="pin">8: GDO2</text>
+  <line x1="240" y1="366" x2="262" y2="366" stroke="#f59e0b" stroke-width="2"/>
+  <text x="268" y="370" class="net" fill="#f59e0b">CC_GDO2</text>
+  <line x1="137" y1="95" x2="137" y2="70" stroke="#fde047" stroke-width="2"/>
+  <polyline points="127,70 137,82 147,70" fill="none" stroke="#fde047" stroke-width="2"/>
+  <text x="155" y="80" class="net" fill="#fde047">Internal Stubby (≤36 mm)</text>
+  <rect x="35" y="425" width="205" height="60" class="blk"/>
+  <text x="137" y="447" text-anchor="middle" class="hdr">C1: 100 nF Ceramic</text>
+  <text x="137" y="468" text-anchor="middle" class="sub">Across 3V3 &amp; GND near U2 (2.54mm)</text>
+  <rect x="755" y="95" width="255" height="390" class="blk"/>
+  <text x="882" y="122" text-anchor="middle" class="hdr">SW1–SW6: Kailh Choc V1</text>
+  <text x="882" y="139" text-anchor="middle" class="sub">Active-Low (Internal 45k Pull-Up)</text>
+  <line x1="975" y1="168" x2="975" y2="445" class="w_gnd"/>
+  <text x="975" y="464" text-anchor="middle" class="net" fill="#22c55e">GND</text>
+  <circle cx="755" cy="175" r="4" fill="#38bdf8"/>
+  <line x1="755" y1="175" x2="880" y2="175" class="w_btn"/>
+  <circle cx="880" cy="175" r="3" fill="#38bdf8"/>
+  <line x1="880" y1="175" x2="916" y2="165" stroke="#f8fafc" stroke-width="2"/>
+  <circle cx="920" cy="175" r="3" fill="#22c55e"/>
+  <line x1="920" y1="175" x2="975" y2="175" class="w_gnd"/>
+  <text x="766" y="168" class="pin">SW1 (Top-Left) → GPIO37</text>
+  <circle cx="755" cy="225" r="4" fill="#38bdf8"/>
+  <line x1="755" y1="225" x2="880" y2="225" class="w_btn"/>
+  <circle cx="880" cy="225" r="3" fill="#38bdf8"/>
+  <line x1="880" y1="225" x2="916" y2="215" stroke="#f8fafc" stroke-width="2"/>
+  <circle cx="920" cy="225" r="3" fill="#22c55e"/>
+  <line x1="920" y1="225" x2="975" y2="225" class="w_gnd"/>
+  <text x="766" y="218" class="pin">SW2 (Top-Mid) → GPIO35</text>
+  <circle cx="755" cy="275" r="4" fill="#38bdf8"/>
+  <line x1="755" y1="275" x2="880" y2="275" class="w_btn"/>
+  <circle cx="880" cy="275" r="3" fill="#38bdf8"/>
+  <line x1="880" y1="275" x2="916" y2="265" stroke="#f8fafc" stroke-width="2"/>
+  <circle cx="920" cy="275" r="3" fill="#22c55e"/>
+  <line x1="920" y1="275" x2="975" y2="275" class="w_gnd"/>
+  <text x="766" y="268" class="pin">SW3 (Top-Right) → GPIO39</text>
+  <circle cx="755" cy="325" r="4" fill="#38bdf8"/>
+  <line x1="755" y1="325" x2="880" y2="325" class="w_btn"/>
+  <circle cx="880" cy="325" r="3" fill="#38bdf8"/>
+  <line x1="880" y1="325" x2="916" y2="315" stroke="#f8fafc" stroke-width="2"/>
+  <circle cx="920" cy="325" r="3" fill="#22c55e"/>
+  <line x1="920" y1="325" x2="975" y2="325" class="w_gnd"/>
+  <text x="766" y="318" class="pin">SW4 (Bot-Left) → GPIO18</text>
+  <circle cx="755" cy="375" r="4" fill="#38bdf8"/>
+  <line x1="755" y1="375" x2="880" y2="375" class="w_btn"/>
+  <circle cx="880" cy="375" r="3" fill="#38bdf8"/>
+  <line x1="880" y1="375" x2="916" y2="365" stroke="#f8fafc" stroke-width="2"/>
+  <circle cx="920" cy="375" r="3" fill="#22c55e"/>
+  <line x1="920" y1="375" x2="975" y2="375" class="w_gnd"/>
+  <text x="766" y="368" class="pin">SW5 (Bot-Mid) → GPIO33</text>
+  <circle cx="755" cy="425" r="4" fill="#38bdf8"/>
+  <line x1="755" y1="425" x2="880" y2="425" class="w_btn"/>
+  <circle cx="880" cy="425" r="3" fill="#38bdf8"/>
+  <line x1="880" y1="425" x2="916" y2="415" stroke="#f8fafc" stroke-width="2"/>
+  <circle cx="920" cy="425" r="3" fill="#22c55e"/>
+  <line x1="920" y1="425" x2="975" y2="425" class="w_gnd"/>
+  <text x="766" y="418" class="pin">SW6 (Bot-Right) → GPIO3</text>
+  <rect x="35" y="510" width="975" height="155" class="blk"/>
+  <text x="55" y="536" class="hdr">Internal-Antenna Variant — Firmware, RF &amp; Build Notes</text>
+  <text x="55" y="560" class="pin">• Power: Offset USB-C on U1 (X=+21.5 mm) OR solder 5V + GND wires through the rear wall slot to PWR_5V &amp; PWR_GND pads.</text>
+  <text x="55" y="582" class="pin">• CC1101 SPI (ESPHome / Arduino): SCK=GPIO11, MISO=GPIO12, MOSI=GPIO7, CSN=GPIO16, GDO0=GPIO9, GDO2=GPIO5 (strictly 3.3V!).</text>
+  <text x="55" y="604" class="pin">• Buttons (INPUT_PULLUP, active LOW): SW1=GPIO37, SW2=GPIO35, SW3=GPIO39, SW4=GPIO18, SW5=GPIO33, SW6=GPIO3.</text>
+  <text x="55" y="626" class="pin">• RF Hygiene: 12×45 mm PCB cutout notch behind internal 433 MHz stubby (≤36 mm) + 22×8 mm milled copper-free window behind ESP Wi-Fi.</text>
+  <text x="55" y="648" class="pin">• Front Bridges (non-copper side, bare FR4 below switches): JP1 (3V3), JP2 (CC_GDO2), JP3 (CC_MOSI), JP4 (GND).</text>
+</svg>
