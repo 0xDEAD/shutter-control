@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="92mm" height="106mm" viewBox="-46 -52 92 106">
+  <title>Jarolift 6-Button 1-Sided CNC PCB (Routed · Back Copper View · Direct CAM)</title>
+  <rect x="-46" y="-52" width="92" height="106" fill="#0f172a"/>
+  <g id="case-ref">
+    <rect x="-40" y="-40" width="80" height="80" rx="3" fill="none" stroke="#475569" stroke-width="0.28" stroke-dasharray="1.5,1"/>
+    <rect x="-14.5" y="-40.5" width="10.0" height="3.3" fill="#eab308" fill-opacity="0.18" stroke="#eab308" stroke-width="0.22"/>
+    <rect x="-6.75" y="37.2" width="13.5" height="3.3" fill="#94a3b8" fill-opacity="0.18" stroke="#94a3b8" stroke-width="0.22"/>
+    <rect x="-7" y="-6.5" width="14" height="9" rx="4.5" fill="none" stroke="#64748b" stroke-width="0.22" stroke-dasharray="1,0.8"/>
+  </g>
+  <g id="board-outline">
+    <rect x="-35" y="-35" width="70" height="70" fill="#1b2a1e" stroke="#4ade80" stroke-width="0.35"/>
+  </g>
+  <g id="component-ref">
+    <rect x="11.50" y="-17.00" width="15" height="15" fill="none" stroke="#38bdf8" stroke-width="0.2" stroke-opacity="0.45"/>
+    <text x="12.40" y="-14.70" font-family="monospace" font-size="1.8" fill="#7dd3fc" opacity="0.75">SW1</text>
+    <rect x="-7.50" y="-17.00" width="15" height="15" fill="none" stroke="#38bdf8" stroke-width="0.2" stroke-opacity="0.45"/>
+    <text x="-6.60" y="-14.70" font-family="monospace" font-size="1.8" fill="#7dd3fc" opacity="0.75">SW2</text>
+    <rect x="-26.50" y="-17.00" width="15" height="15" fill="none" stroke="#38bdf8" stroke-width="0.2" stroke-opacity="0.45"/>
+    <text x="-25.60" y="-14.70" font-family="monospace" font-size="1.8" fill="#7dd3fc" opacity="0.75">SW3</text>
+    <rect x="11.50" y="2.00" width="15" height="15" fill="none" stroke="#38bdf8" stroke-width="0.2" stroke-opacity="0.45"/>
+    <text x="12.40" y="4.30" font-family="monospace" font-size="1.8" fill="#7dd3fc" opacity="0.75">SW4</text>
+    <rect x="-7.50" y="2.00" width="15" height="15" fill="none" stroke="#38bdf8" stroke-width="0.2" stroke-opacity="0.45"/>
+    <text x="-6.60" y="4.30" font-family="monospace" font-size="1.8" fill="#7dd3fc" opacity="0.75">SW5</text>
+    <rect x="-26.50" y="2.00" width="15" height="15" fill="none" stroke="#38bdf8" stroke-width="0.2" stroke-opacity="0.45"/>
+    <text x="-25.60" y="4.30" font-family="monospace" font-size="1.8" fill="#7dd3fc" opacity="0.75">SW6</text>
+    <rect x="-17.0" y="-37.0" width="15.0" height="28.0" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="0.25" stroke-dasharray="1.2,0.6"/>
+    <rect x="-12.68" y="-46.6" width="6.36" height="9.6" fill="#eab308" fill-opacity="0.45" stroke="#fde047" stroke-width="0.22"/>
+    <text x="-9.5" y="-26.5" text-anchor="middle" font-family="monospace" font-size="1.8" fill="#fcd34d">E07-M1101D</text>
+    <text x="-9.5" y="-24.1" text-anchor="middle" font-family="monospace" font-size="1.5" fill="#fcd34d">(Chip Side Up)</text>
+    <rect x="-12.7" y="1.2" width="25.4" height="34.3" fill="#f59e0b" fill-opacity="0.06" stroke="#f59e0b" stroke-width="0.25" stroke-dasharray="1.2,0.6"/>
+    <rect x="-4.5" y="29.0" width="9.0" height="7.5" rx="0.8" fill="#cbd5e1" fill-opacity="0.3" stroke="#e2e8f0" stroke-width="0.22"/>
+    <rect x="-18.0" y="-19.2" width="3.0" height="7.3" rx="0.8" fill="none" stroke="#a78bfa" stroke-width="0.22" stroke-dasharray="0.6,0.4"/>
+    <text x="-19.0" y="-15.0" text-anchor="end" font-family="monospace" font-size="1.5" fill="#c4b5fd">C1 100nF</text>
+  </g>
+  <g id="copper-gnd-pour-back" fill="#22c55e" fill-opacity="0.26" fill-rule="evenodd" stroke="#22c55e" stroke-width="0.18" stroke-opacity="0.72">
+    <path d="M -34.20,-33.79 L -34.07,-34.07 L -33.75,-34.20 L 33.75,-34.20 L 34.07,-34.07 L 34.20,-33.75 L 34.20,33.75 L 34.07,34.07 L 33.75,34.20 L -33.75,34.20 L -34.07,34.07 L -34.20,33.75 Z M -17.71,-19.34 L -17.98,-19.25 L -29.73,-19.23 L -30.05,-19.12 L -30.33,-18.91 L -32.33,-16.91 L -32.62,-16.42 L -32.67,-16.08 L -32.67,27.24 L -32.62,27.58 L -32.48,27.89 L -32.05,28.28 L -31.50,28.41 L -12.72,28.41 L -12.53,28.46 L -12.05,28.74 L -11.59,28.86 L -11.11,28.83 L -10.66,28.67 L -10.40,28.50 L -10.08,28.14 L -9.92,27.85 L -9.81,27.40 L -9.87,26.77 L -10.24,25.99 L -10.20,25.78 L -9.93,25.32 L -9.81,24.86 L -9.87,24.23 L -10.24,23.45 L -10.20,23.24 L -9.93,22.78 L -9.81,22.32 L -9.84,21.84 L -10.07,21.21 L -9.98,20.87 L -9.80,20.73 L -9.62,20.70 L -4.12,20.70 L -3.71,20.61 L -3.36,20.38 L -2.05,19.01 L -1.93,18.61 L -1.92,16.98 L -1.75,16.68 L -1.59,16.60 L -1.37,16.59 L -0.67,17.02 L 0.00,17.15 L 0.67,17.02 L 1.11,16.75 L 1.54,16.22 L 1.74,15.57 L 1.72,15.06 L 1.46,14.43 L 0.96,13.94 L 0.51,13.73 L 0.17,13.66 L -0.51,13.73 L -0.82,13.86 L -1.36,14.21 L -1.58,14.21 L -1.73,14.14 L -1.85,14.02 L -1.92,13.81 L -1.92,11.85 L -1.75,11.58 L -1.50,11.49 L -1.33,11.51 L -0.70,11.80 L -0.24,11.89 L 0.46,11.86 L 0.92,11.72 L 1.33,11.50 L 1.70,11.20 L 2.12,10.63 L 2.42,9.87 L 2.59,9.73 L 2.81,9.69 L 3.09,9.82 L 3.22,10.09 L 3.22,17.08 L 3.27,17.39 L 3.47,17.76 L 3.79,18.03 L 4.19,18.15 L 9.62,18.15 L 9.87,18.23 L 10.03,18.42 L 10.07,18.67 L 9.84,19.30 L 9.81,19.78 L 9.93,20.24 L 10.20,20.70 L 10.24,20.91 L 9.87,21.69 L 9.80,22.16 L 9.93,22.78 L 10.30,23.44 L 10.28,23.66 L 9.97,24.26 L 9.90,24.70 L 9.97,25.14 L 10.26,25.70 L 10.31,25.91 L 10.26,26.08 L 9.93,26.62 L 9.80,27.24 L 9.87,27.71 L 10.08,28.14 L 10.28,28.39 L 10.64,28.66 L 11.27,28.86 L 11.90,28.80 L 12.67,28.42 L 13.96,28.43 L 14.51,28.91 L 14.92,29.16 L 15.42,29.62 L 16.12,29.91 L 16.88,29.91 L 17.58,29.62 L 18.00,29.25 L 18.22,28.92 L 18.44,28.19 L 18.44,27.81 L 18.30,27.25 L 18.12,26.92 L 17.68,26.41 L 17.62,26.20 L 17.68,25.95 L 18.04,25.53 L 18.21,25.21 L 18.33,24.74 L 18.34,24.32 L 18.21,23.79 L 17.93,23.33 L 17.53,22.96 L 16.78,22.61 L 16.68,22.48 L 16.63,22.27 L 16.73,21.99 L 17.29,21.40 L 17.45,21.01 L 17.48,17.23 L 17.61,16.99 L 17.85,16.87 L 18.07,16.89 L 18.66,17.12 L 19.00,17.15 L 19.50,17.08 L 19.82,16.94 L 20.24,16.64 L 20.54,16.23 L 20.67,15.91 L 20.75,15.40 L 20.67,14.89 L 20.46,14.44 L 20.24,14.16 L 19.82,13.86 L 19.51,13.73 L 19.00,13.65 L 18.49,13.73 L 17.95,13.93 L 17.74,13.89 L 17.60,13.79 L 17.48,13.52 L 17.48,12.05 L 17.61,11.82 L 17.84,11.70 L 18.76,11.89 L 19.24,11.89 L 19.92,11.72 L 20.52,11.36 L 21.00,10.83 L 21.22,10.41 L 21.39,9.74 L 21.35,9.03 L 21.12,8.37 L 20.85,7.97 L 20.33,7.50 L 19.70,7.20 L 19.24,7.11 L 18.78,7.11 L 18.08,7.28 L 17.48,7.64 L 16.88,8.31 L 16.60,8.40 L 16.29,8.27 L 15.11,7.04 L 15.08,-4.02 L 15.14,-4.22 L 15.54,-4.67 L 15.71,-4.99 L 15.84,-5.51 L 15.84,-5.88 L 15.71,-6.41 L 15.31,-7.01 L 14.87,-7.33 L 14.18,-7.54 L 13.46,-7.47 L 12.96,-7.23 L 12.46,-6.73 L 12.19,-6.06 L 12.16,-5.52 L 12.29,-4.99 L 12.46,-4.67 L 12.84,-4.24 L 12.92,-4.03 L 12.94,7.70 L 12.79,8.01 L 12.46,8.13 L 11.75,7.86 L 11.54,7.63 L 11.50,-1.00 L 10.49,-1.02 L 10.28,-1.16 L 10.18,-1.41 L 10.17,-19.60 L 10.13,-19.91 L 9.99,-20.20 L 8.28,-21.93 L 8.01,-22.09 L 7.71,-22.17 L -9.20,-22.18 L -9.50,-22.13 L -9.87,-21.94 L -11.59,-20.30 L -11.80,-19.92 L -11.88,-19.18 L -12.00,-19.01 L -12.15,-18.92 L -12.45,-18.93 L -12.86,-19.17 L -13.19,-19.25 L -15.10,-19.26 L -15.83,-19.70 L -16.33,-19.82 L -17.01,-19.75 L -17.32,-19.62 Z M 21.17,-8.47 L 21.39,-9.26 L 21.39,-9.74 L 21.30,-10.20 L 21.12,-10.63 L 20.86,-11.02 L 20.52,-11.36 L 20.13,-11.62 L 19.70,-11.80 L 19.24,-11.89 L 18.76,-11.89 L 18.30,-11.80 L 17.87,-11.62 L 17.48,-11.36 L 17.14,-11.02 L 16.88,-10.63 L 16.70,-10.20 L 16.61,-9.74 L 16.61,-9.26 L 16.70,-8.80 L 16.88,-8.37 L 17.14,-7.98 L 17.48,-7.64 L 17.87,-7.38 L 18.30,-7.20 L 18.76,-7.11 L 19.24,-7.11 L 19.70,-7.20 L 20.13,-7.38 L 20.52,-7.64 L 20.86,-7.98 Z M 20.59,-2.88 L 20.75,-3.60 L 20.62,-4.27 L 20.24,-4.84 L 19.67,-5.22 L 19.00,-5.35 L 18.33,-5.22 L 17.76,-4.84 L 17.38,-4.27 L 17.25,-3.60 L 17.38,-2.93 L 17.76,-2.36 L 18.33,-1.98 L 19.00,-1.85 L 19.67,-1.98 L 20.24,-2.36 Z"/>
+    <path d="M -20.19,16.82 L -20.07,17.12 L -20.07,24.70 L -20.03,25.01 L -19.77,25.59 L -19.79,25.76 L -19.91,25.94 L -20.22,26.06 L -29.88,26.06 L -30.19,25.93 L -30.32,25.61 L -30.32,-15.41 L -30.19,-15.73 L -29.15,-16.77 L -28.96,-16.89 L -17.98,-16.90 L -17.78,-16.86 L -17.17,-16.46 L -16.50,-16.33 L -15.83,-16.46 L -15.14,-16.89 L -14.89,-16.90 L -14.68,-16.83 L -14.54,-16.67 L -14.49,-16.45 L -14.49,-14.38 L -14.61,-14.11 L -14.84,-13.98 L -15.10,-13.99 L -15.72,-14.46 L -16.34,-14.64 L -16.98,-14.58 L -17.55,-14.28 L -17.87,-13.92 L -18.08,-13.48 L -18.15,-13.00 L -18.03,-12.28 L -18.18,-11.97 L -18.41,-11.86 L -19.24,-11.89 L -19.92,-11.72 L -20.52,-11.36 L -21.00,-10.83 L -21.22,-10.42 L -21.39,-9.75 L -21.39,-9.26 L -21.30,-8.80 L -21.12,-8.37 L -20.85,-7.97 L -20.33,-7.50 L -19.92,-7.28 L -19.47,-7.15 L -18.99,-7.10 L -18.30,-7.20 L -17.87,-7.38 L -17.48,-7.64 L -17.14,-7.98 L -16.88,-8.37 L -16.70,-8.80 L -16.61,-9.26 L -16.61,-9.74 L -16.70,-10.20 L -16.96,-10.79 L -16.90,-11.14 L -16.65,-11.33 L -15.87,-11.48 L -15.25,-11.87 L -14.94,-11.87 L -14.76,-11.74 L -14.65,-11.51 L -14.83,-10.75 L -14.77,-10.16 L -14.58,-9.75 L -14.28,-9.42 L -13.89,-9.19 L -13.46,-9.08 L -13.01,-9.10 L -12.32,-9.36 L -12.07,-9.30 L -11.92,-9.15 L -11.84,-8.91 L -11.80,-6.69 L -11.61,-6.33 L -10.90,-5.59 L -10.79,-5.41 L -10.77,-1.45 L -10.88,-1.16 L -11.09,-1.02 L -11.44,-1.01 L -11.61,-1.09 L -12.03,-1.46 L -12.49,-1.67 L -13.00,-1.75 L -13.51,-1.67 L -13.97,-1.46 L -14.35,-1.11 L -14.62,-0.67 L -14.74,-0.17 L -14.72,0.33 L -14.62,0.67 L -14.35,1.11 L -13.97,1.46 L -13.51,1.67 L -13.00,1.75 L -12.66,1.72 L -12.08,1.50 L -11.86,1.49 L -11.63,1.61 L -11.50,1.89 L -11.51,7.54 L -11.68,7.81 L -12.33,8.11 L -12.69,8.43 L -12.93,8.84 L -13.05,9.30 L -12.99,9.93 L -12.62,10.71 L -12.66,10.92 L -12.93,11.38 L -13.05,11.84 L -12.99,12.47 L -12.62,13.25 L -12.66,13.46 L -12.99,14.07 L -13.05,14.70 L -12.93,15.16 L -12.66,15.62 L -12.62,15.83 L -12.99,16.61 L -13.05,17.08 L -12.99,17.55 L -12.66,18.16 L -12.62,18.37 L -12.93,19.00 L -13.05,19.46 L -13.02,19.94 L -12.81,20.49 L -12.79,20.71 L -12.91,20.95 L -13.19,21.08 L -13.85,21.05 L -14.05,20.89 L -14.12,20.68 L -14.12,6.80 L -14.17,6.49 L -14.44,6.04 L -17.79,2.69 L -17.92,2.46 L -17.92,-1.93 L -17.84,-2.14 L -17.46,-2.57 L -17.23,-3.06 L -17.15,-3.60 L -17.23,-4.14 L -17.46,-4.63 L -17.83,-5.03 L -18.29,-5.31 L -18.82,-5.44 L -19.36,-5.41 L -20.02,-5.14 L -20.43,-4.77 L -20.71,-4.31 L -20.84,-3.77 L -20.77,-3.06 L -20.54,-2.57 L -20.16,-2.14 L -20.08,-1.93 L -20.07,3.00 L -19.99,3.41 L -19.76,3.76 L -16.38,7.15 L -16.28,7.34 L -16.27,7.79 L -16.31,7.96 L -16.43,8.13 L -16.63,8.23 L -16.80,8.23 L -17.03,8.12 L -17.67,7.50 L -18.30,7.20 L -18.76,7.11 L -19.22,7.11 L -19.92,7.28 L -20.53,7.65 L -20.86,7.98 L -21.12,8.37 L -21.30,8.80 L -21.39,9.26 L -21.35,9.97 L -21.12,10.63 L -20.70,11.20 L -20.13,11.62 L -19.47,11.85 L -18.76,11.89 L -18.08,11.72 L -17.48,11.36 L -17.03,10.88 L -16.83,10.77 L -16.52,10.81 L -16.31,11.04 L -16.27,15.08 L -16.41,15.40 L -16.27,15.72 L -16.27,22.16 L -16.19,22.57 L -15.89,23.15 L -15.93,23.36 L -16.09,23.55 L -16.34,23.62 L -17.56,23.62 L -17.79,23.49 L -17.92,23.26 L -17.92,17.07 L -17.84,16.86 L -17.37,16.27 L -17.15,15.57 L -17.04,15.40 L -17.15,15.23 L -17.37,14.53 L -17.83,13.97 L -18.46,13.63 L -19.18,13.56 L -19.87,13.77 L -20.43,14.23 L -20.77,14.86 L -20.84,15.58 L -20.63,16.27 Z M -22.39,13.98 L -22.25,13.30 L -22.38,12.63 L -22.76,12.06 L -23.33,11.68 L -24.00,11.55 L -24.67,11.68 L -25.24,12.06 L -25.62,12.63 L -25.75,13.30 L -25.62,13.97 L -25.24,14.54 L -24.67,14.92 L -24.00,15.05 L -23.33,14.92 L -22.76,14.54 Z M -22.39,-5.02 L -22.25,-5.70 L -22.38,-6.37 L -22.76,-6.94 L -23.33,-7.32 L -24.00,-7.45 L -24.67,-7.32 L -25.24,-6.94 L -25.62,-6.37 L -25.75,-5.70 L -25.62,-5.03 L -25.24,-4.46 L -24.67,-4.08 L -24.00,-3.95 L -23.33,-4.08 L -22.76,-4.46 Z"/>
+  </g>
+  <g id="copper-traces-back" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline data-net="3V3" points="-13.310,-13.140 -13.310,-18.080 -16.500,-18.080 -29.500,-18.080 -31.500,-16.080 -31.500,27.240 -11.430,27.240" stroke="#ef4444" stroke-width="0.85"/>
+    <polyline data-net="5V" points="11.430,27.240 14.500,27.240 15.260,28.000 16.500,28.000" stroke="#f97316" stroke-width="0.85"/>
+    <polyline data-net="CC_CSN" points="-10.770,-13.140 -10.770,-19.600 -9.200,-21.100 7.600,-21.100 9.100,-19.600 9.100,9.460 11.430,9.460" stroke="#f59e0b" stroke-width="0.65"/>
+    <polyline data-net="CC_MOSI" points="-8.230,-13.140 -8.230,-18.000 -6.800,-19.400 6.100,-19.400 7.500,-18.000 7.500,12.000 11.430,12.000" stroke="#f59e0b" stroke-width="0.65"/>
+    <polyline data-net="CC_GDO2" points="-5.690,-13.140 -5.690,-16.400 -4.400,-17.700 4.600,-17.700 5.900,-16.400 5.900,14.540 11.430,14.540" stroke="#f59e0b" stroke-width="0.65"/>
+    <polyline data-net="CC_MISO" points="-5.690,-10.600 -3.400,-10.600 -3.400,-14.800 -2.200,-16.000 3.100,-16.000 4.300,-14.800 4.300,17.080 11.430,17.080" stroke="#f59e0b" stroke-width="0.65"/>
+    <polyline data-net="CC_GDO0" points="-10.770,-10.600 -10.770,-7.000 -9.700,-5.900 -9.700,12.000 -11.430,12.000" stroke="#f59e0b" stroke-width="0.65"/>
+    <polyline data-net="CC_SCK" points="-8.230,-10.600 -8.230,-7.000 -8.100,-6.800 -8.100,14.540 -11.430,14.540" stroke="#f59e0b" stroke-width="0.65"/>
+    <polyline data-net="SW5" points="-5.000,13.300 -6.500,14.800 -6.500,17.080 -11.430,17.080" stroke="#38bdf8" stroke-width="0.65"/>
+    <polyline data-net="SW2" points="-5.000,-5.700 -5.000,-2.500 -3.000,-0.500 -3.000,18.500 -4.120,19.620 -11.430,19.620" stroke="#38bdf8" stroke-width="0.65"/>
+    <polyline data-net="SW4" points="14.000,13.300 14.000,19.000 13.380,19.620 11.430,19.620" stroke="#38bdf8" stroke-width="0.65"/>
+    <polyline data-net="SW1" points="14.000,-5.700 14.000,7.500 16.400,9.900 16.400,20.800 15.040,22.160 11.430,22.160" stroke="#38bdf8" stroke-width="0.65"/>
+    <polyline data-net="SW3" points="-19.000,-3.600 -19.000,3.000 -15.200,6.800 -15.200,22.160 -11.430,22.160" stroke="#38bdf8" stroke-width="0.65"/>
+    <polyline data-net="SW6" points="-19.000,15.400 -19.000,24.700 -11.430,24.700" stroke="#38bdf8" stroke-width="0.65"/>
+    <polyline data-net="GND" points="-13.310,-10.600 -16.500,-10.600 -16.500,-13.000 -23.000,-13.000 -24.000,-12.000 -24.000,-5.700 -24.000,13.300" stroke="#22c55e" stroke-width="0.85"/>
+    <polyline data-net="GND" points="-13.310,-10.600 -13.310,-4.000 -13.000,-3.700 -13.000,-0.000" stroke="#22c55e" stroke-width="0.85"/>
+    <polyline data-net="GND" points="0.000,-3.600 0.000,-0.000 0.000,2.500 2.850,5.350 2.850,12.550 0.000,15.400 0.000,23.200 1.500,24.700 11.430,24.700" stroke="#22c55e" stroke-width="0.85"/>
+    <polyline data-net="GND" points="11.430,24.700 14.500,24.700 14.700,24.500 16.500,24.500 19.000,24.500 19.000,15.400 22.200,15.400 22.200,-3.600 19.000,-3.600" stroke="#22c55e" stroke-width="0.85"/>
+  </g>
+  <g id="front-wire-bridge-jp1">
+    <line x1="-13.00" y1="-0.00" x2="0.00" y2="-0.00" stroke="#e2e8f0" stroke-width="0.55" stroke-dasharray="1.2,0.8"/>
+    <text x="-6.50" y="-1.30" text-anchor="middle" font-family="monospace" font-size="1.5" fill="#e2e8f0">JP1 (Front GND Wire)</text>
+  </g>
+  <g id="copper-pads-back">
+    <circle cx="-11.430" cy="27.240" r="0.875" fill="#ef4444" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-11.430" cy="24.700" r="0.875" fill="#38bdf8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-11.430" cy="22.160" r="0.875" fill="#38bdf8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-11.430" cy="19.620" r="0.875" fill="#38bdf8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-11.430" cy="17.080" r="0.875" fill="#38bdf8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-11.430" cy="14.540" r="0.875" fill="#f59e0b" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-11.430" cy="12.000" r="0.875" fill="#f59e0b" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-11.430" cy="9.460" r="0.875" fill="#94a3b8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="11.430" cy="27.240" r="0.875" fill="#f97316" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="11.430" cy="24.700" r="0.875" fill="#22c55e" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="11.430" cy="22.160" r="0.875" fill="#38bdf8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="11.430" cy="19.620" r="0.875" fill="#38bdf8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="11.430" cy="17.080" r="0.875" fill="#f59e0b" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="11.430" cy="14.540" r="0.875" fill="#f59e0b" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="11.430" cy="12.000" r="0.875" fill="#f59e0b" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="11.430" cy="9.460" r="0.875" fill="#f59e0b" stroke="#f8fafc" stroke-width="0.12"/>
+    <rect x="-14.185" y="-11.475" width="1.750" height="1.750" fill="#22c55e" stroke="#fef08a" stroke-width="0.16"/>
+    <circle cx="-13.310" cy="-13.140" r="0.875" fill="#ef4444" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-10.770" cy="-10.600" r="0.875" fill="#f59e0b" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-10.770" cy="-13.140" r="0.875" fill="#f59e0b" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-8.230" cy="-10.600" r="0.875" fill="#f59e0b" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-8.230" cy="-13.140" r="0.875" fill="#f59e0b" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-5.690" cy="-10.600" r="0.875" fill="#f59e0b" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-5.690" cy="-13.140" r="0.875" fill="#f59e0b" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="19.000" cy="-3.600" r="1.100" fill="#22c55e" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="14.000" cy="-5.700" r="1.100" fill="#38bdf8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="0.000" cy="-3.600" r="1.100" fill="#22c55e" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-5.000" cy="-5.700" r="1.100" fill="#38bdf8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-19.000" cy="-3.600" r="1.100" fill="#38bdf8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-24.000" cy="-5.700" r="1.100" fill="#22c55e" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="19.000" cy="15.400" r="1.100" fill="#22c55e" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="14.000" cy="13.300" r="1.100" fill="#38bdf8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="0.000" cy="15.400" r="1.100" fill="#22c55e" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-5.000" cy="13.300" r="1.100" fill="#38bdf8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-19.000" cy="15.400" r="1.100" fill="#38bdf8" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-24.000" cy="13.300" r="1.100" fill="#22c55e" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="16.500" cy="28.000" r="1.200" fill="#f97316" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="16.500" cy="24.500" r="1.200" fill="#22c55e" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-13.000" cy="-0.000" r="1.100" fill="#22c55e" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="0.000" cy="-0.000" r="1.100" fill="#22c55e" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-16.500" cy="-18.080" r="1.000" fill="#ef4444" stroke="#f8fafc" stroke-width="0.12"/>
+    <circle cx="-16.500" cy="-13.000" r="1.000" fill="#22c55e" stroke="#f8fafc" stroke-width="0.12"/>
+  </g>
+  <g id="drills-1-32-endmill">
+    <circle cx="-11.430" cy="27.240" r="0.475" fill="#0f172a"/>
+    <circle cx="-11.430" cy="24.700" r="0.475" fill="#0f172a"/>
+    <circle cx="-11.430" cy="22.160" r="0.475" fill="#0f172a"/>
+    <circle cx="-11.430" cy="19.620" r="0.475" fill="#0f172a"/>
+    <circle cx="-11.430" cy="17.080" r="0.475" fill="#0f172a"/>
+    <circle cx="-11.430" cy="14.540" r="0.475" fill="#0f172a"/>
+    <circle cx="-11.430" cy="12.000" r="0.475" fill="#0f172a"/>
+    <circle cx="-11.430" cy="9.460" r="0.475" fill="#0f172a"/>
+    <circle cx="11.430" cy="27.240" r="0.475" fill="#0f172a"/>
+    <circle cx="11.430" cy="24.700" r="0.475" fill="#0f172a"/>
+    <circle cx="11.430" cy="22.160" r="0.475" fill="#0f172a"/>
+    <circle cx="11.430" cy="19.620" r="0.475" fill="#0f172a"/>
+    <circle cx="11.430" cy="17.080" r="0.475" fill="#0f172a"/>
+    <circle cx="11.430" cy="14.540" r="0.475" fill="#0f172a"/>
+    <circle cx="11.430" cy="12.000" r="0.475" fill="#0f172a"/>
+    <circle cx="11.430" cy="9.460" r="0.475" fill="#0f172a"/>
+    <circle cx="-13.310" cy="-10.600" r="0.475" fill="#0f172a"/>
+    <circle cx="-13.310" cy="-13.140" r="0.475" fill="#0f172a"/>
+    <circle cx="-10.770" cy="-10.600" r="0.475" fill="#0f172a"/>
+    <circle cx="-10.770" cy="-13.140" r="0.475" fill="#0f172a"/>
+    <circle cx="-8.230" cy="-10.600" r="0.475" fill="#0f172a"/>
+    <circle cx="-8.230" cy="-13.140" r="0.475" fill="#0f172a"/>
+    <circle cx="-5.690" cy="-10.600" r="0.475" fill="#0f172a"/>
+    <circle cx="-5.690" cy="-13.140" r="0.475" fill="#0f172a"/>
+    <circle cx="19.000" cy="-3.600" r="0.600" fill="#0f172a"/>
+    <circle cx="14.000" cy="-5.700" r="0.600" fill="#0f172a"/>
+    <circle cx="0.000" cy="-3.600" r="0.600" fill="#0f172a"/>
+    <circle cx="-5.000" cy="-5.700" r="0.600" fill="#0f172a"/>
+    <circle cx="-19.000" cy="-3.600" r="0.600" fill="#0f172a"/>
+    <circle cx="-24.000" cy="-5.700" r="0.600" fill="#0f172a"/>
+    <circle cx="19.000" cy="15.400" r="0.600" fill="#0f172a"/>
+    <circle cx="14.000" cy="13.300" r="0.600" fill="#0f172a"/>
+    <circle cx="0.000" cy="15.400" r="0.600" fill="#0f172a"/>
+    <circle cx="-5.000" cy="13.300" r="0.600" fill="#0f172a"/>
+    <circle cx="-19.000" cy="15.400" r="0.600" fill="#0f172a"/>
+    <circle cx="-24.000" cy="13.300" r="0.600" fill="#0f172a"/>
+    <circle cx="16.500" cy="28.000" r="0.500" fill="#0f172a"/>
+    <circle cx="16.500" cy="24.500" r="0.500" fill="#0f172a"/>
+    <circle cx="-13.000" cy="-0.000" r="0.500" fill="#0f172a"/>
+    <circle cx="0.000" cy="-0.000" r="0.500" fill="#0f172a"/>
+    <circle cx="-16.500" cy="-18.080" r="0.475" fill="#0f172a"/>
+    <circle cx="-16.500" cy="-13.000" r="0.475" fill="#0f172a"/>
+  </g>
+  <g id="drills-1-16-endmill">
+    <circle cx="19.000" cy="-9.500" r="1.700" fill="#0f172a" stroke="#38bdf8" stroke-width="0.22"/>
+    <circle cx="0.000" cy="-9.500" r="1.700" fill="#0f172a" stroke="#38bdf8" stroke-width="0.22"/>
+    <circle cx="-19.000" cy="-9.500" r="1.700" fill="#0f172a" stroke="#38bdf8" stroke-width="0.22"/>
+    <circle cx="19.000" cy="9.500" r="1.700" fill="#0f172a" stroke="#38bdf8" stroke-width="0.22"/>
+    <circle cx="0.000" cy="9.500" r="1.700" fill="#0f172a" stroke="#38bdf8" stroke-width="0.22"/>
+    <circle cx="-19.000" cy="9.500" r="1.700" fill="#0f172a" stroke="#38bdf8" stroke-width="0.22"/>
+  </g>
+  <g id="annotations" font-family="monospace">
+    <text x="0" y="-48.2" text-anchor="middle" font-size="2.2" font-weight="bold" fill="#f8fafc">70×70 mm Routed 1-Sided CNC PCB (BACK COPPER VIEW — Ready to Mill)</text>
+    <text x="-9.5" y="-42.0" text-anchor="middle" font-size="1.7" fill="#fef08a">SMA</text>
+    <text x="0" y="39.4" text-anchor="middle" font-size="1.7" fill="#e2e8f0">USB-C</text>
+    <text x="19.0" y="28.5" font-size="1.5" fill="#fb923c">+5V</text>
+    <text x="19.0" y="25.0" font-size="1.5" fill="#4ade80">GND</text>
+    <text x="-13.31" y="-8.4" text-anchor="middle" font-size="1.3" fill="#4ade80">1:GND</text>
+    <text x="-43" y="44.2" font-size="1.75" fill="#94a3b8">DRC PASS (0 viols):  Min Cu-Cu = 0.53mm  |  Min Cu-NPTH = 0.61mm  |  Traces: 0.65 / 0.85mm</text>
+    <text x="-43" y="47.2" font-size="1.75" fill="#94a3b8">Tools: 60° V-bit (isol) · 1/32" endmill (42 drills) · 1/16" or 1/8" (6× Ø3.4mm + 70×70 outline)</text>
+    <text x="-43" y="50.2" font-size="1.70" fill="#cbd5e1">Colors (all on B.Cu): ■3V3  ■5V  ■GND  ■CC1101 SPI/GDO  ■Buttons SW1-6  - - JP1 Front Wire</text>
+  </g>
+</svg>

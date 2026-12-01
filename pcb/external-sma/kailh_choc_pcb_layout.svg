@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="92mm" height="104mm" viewBox="-46 -52 92 104">
+  <title>Jarolift 6-Button Kailh Choc V1 1-Sided CNC PCB (Fix A — No Routes)</title>
+  <defs>
+    <linearGradient id="copperGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d98850"/>
+      <stop offset="50%" stop-color="#c46d3b"/>
+      <stop offset="100%" stop-color="#a8552a"/>
+    </linearGradient>
+    <pattern id="keepoutHatch" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="2" stroke="#64748b" stroke-width="0.3" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect x="-46" y="-52" width="92" height="104" fill="#0f172a"/>
+  <g id="case-keepouts-ref">
+    <rect x="-40" y="-40" width="80" height="80" rx="3" ry="3" fill="none" stroke="#64748b" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+    <rect x="4.5" y="-40.5" width="10.0" height="3.3" fill="#eab308" fill-opacity="0.2" stroke="#eab308" stroke-width="0.25"/>
+    <rect x="-6.75" y="37.2" width="13.5" height="3.3" fill="#94a3b8" fill-opacity="0.2" stroke="#94a3b8" stroke-width="0.25"/>
+    <rect x="-26" y="-37.0" width="8" height="1.4" fill="url(#keepoutHatch)" stroke="#64748b" stroke-width="0.18"/>
+    <rect x="-26" y="35.6" width="8" height="1.4" fill="url(#keepoutHatch)" stroke="#64748b" stroke-width="0.18"/>
+    <rect x="35.6" y="-26" width="1.4" height="8" fill="url(#keepoutHatch)" stroke="#64748b" stroke-width="0.18"/>
+    <rect x="-37.0" y="-26" width="1.4" height="8" fill="url(#keepoutHatch)" stroke="#64748b" stroke-width="0.18"/>
+    <rect x="18" y="-37.0" width="8" height="1.4" fill="url(#keepoutHatch)" stroke="#64748b" stroke-width="0.18"/>
+    <rect x="18" y="35.6" width="8" height="1.4" fill="url(#keepoutHatch)" stroke="#64748b" stroke-width="0.18"/>
+    <rect x="35.6" y="18" width="1.4" height="8" fill="url(#keepoutHatch)" stroke="#64748b" stroke-width="0.18"/>
+    <rect x="-37.0" y="18" width="1.4" height="8" fill="url(#keepoutHatch)" stroke="#64748b" stroke-width="0.18"/>
+  </g>
+  <g id="copper-surface-back">
+    <rect x="-35" y="-35" width="70" height="70" fill="url(#copperGrad)" fill-opacity="0.38" stroke="#e29560" stroke-width="0.35"/>
+    <rect x="-35.0" y="31.5" width="3.5" height="3.5" fill="url(#keepoutHatch)" stroke="#94a3b8" stroke-width="0.15"/>
+    <rect x="-35.0" y="-35.0" width="3.5" height="3.5" fill="url(#keepoutHatch)" stroke="#94a3b8" stroke-width="0.15"/>
+    <rect x="31.5" y="31.5" width="3.5" height="3.5" fill="url(#keepoutHatch)" stroke="#94a3b8" stroke-width="0.15"/>
+    <rect x="31.5" y="-35.0" width="3.5" height="3.5" fill="url(#keepoutHatch)" stroke="#94a3b8" stroke-width="0.15"/>
+    <rect x="-7" y="-6.5" width="14" height="9" rx="4.5" ry="4.5" fill="none" stroke="#94a3b8" stroke-width="0.25" stroke-dasharray="1,0.8"/>
+  </g>
+  <g id="switches-front-ref">
+    <rect x="-26.50" y="-17.00" width="15" height="15" fill="#38bdf8" fill-opacity="0.08" stroke="#38bdf8" stroke-width="0.25"/>
+    <text x="-25.60" y="-14.70" font-family="monospace" font-size="2.0" fill="#7dd3fc">SW1</text>
+    <rect x="-7.50" y="-17.00" width="15" height="15" fill="#38bdf8" fill-opacity="0.08" stroke="#38bdf8" stroke-width="0.25"/>
+    <text x="-6.60" y="-14.70" font-family="monospace" font-size="2.0" fill="#7dd3fc">SW2</text>
+    <rect x="11.50" y="-17.00" width="15" height="15" fill="#38bdf8" fill-opacity="0.08" stroke="#38bdf8" stroke-width="0.25"/>
+    <text x="12.40" y="-14.70" font-family="monospace" font-size="2.0" fill="#7dd3fc">SW3</text>
+    <rect x="-26.50" y="2.00" width="15" height="15" fill="#38bdf8" fill-opacity="0.08" stroke="#38bdf8" stroke-width="0.25"/>
+    <text x="-25.60" y="4.30" font-family="monospace" font-size="2.0" fill="#7dd3fc">SW4</text>
+    <rect x="-7.50" y="2.00" width="15" height="15" fill="#38bdf8" fill-opacity="0.08" stroke="#38bdf8" stroke-width="0.25"/>
+    <text x="-6.60" y="4.30" font-family="monospace" font-size="2.0" fill="#7dd3fc">SW5</text>
+    <rect x="11.50" y="2.00" width="15" height="15" fill="#38bdf8" fill-opacity="0.08" stroke="#38bdf8" stroke-width="0.25"/>
+    <text x="12.40" y="4.30" font-family="monospace" font-size="2.0" fill="#7dd3fc">SW6</text>
+  </g>
+  <g id="modules-back-ref">
+    <rect x="2.0" y="-37.0" width="15.0" height="28.0" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="0.3" stroke-dasharray="1.2,0.6"/>
+    <rect x="6.32" y="-46.6" width="6.36" height="9.6" fill="#eab308" fill-opacity="0.45" stroke="#fde047" stroke-width="0.25"/>
+    <text x="9.5" y="-24.0" text-anchor="middle" font-family="monospace" font-size="2.0" fill="#fcd34d">E07-M1101D</text>
+    <text x="9.5" y="-21.4" text-anchor="middle" font-family="monospace" font-size="1.7" fill="#fcd34d">X=+9.5 (Back)</text>
+    <rect x="-12.7" y="1.2" width="25.4" height="34.3" fill="#f59e0b" fill-opacity="0.10" stroke="#f59e0b" stroke-width="0.3" stroke-dasharray="1.2,0.6"/>
+    <rect x="-4.5" y="29.0" width="9.0" height="7.5" rx="0.8" fill="#cbd5e1" fill-opacity="0.35" stroke="#e2e8f0" stroke-width="0.25"/>
+    <text x="0" y="17.5" text-anchor="middle" font-family="monospace" font-size="2.1" fill="#fcd34d">ESP32-S2 Mini</text>
+    <text x="0" y="20.2" text-anchor="middle" font-family="monospace" font-size="1.7" fill="#fcd34d">X=0.0 (Back)</text>
+  </g>
+  <g id="pads-copper-back">
+    <circle cx="-19.000" cy="-3.600" r="1.100" fill="#f59e0b" stroke="#fde68a" stroke-width="0.18"/>
+    <circle cx="-14.000" cy="-5.700" r="1.100" fill="#f59e0b" stroke="#fde68a" stroke-width="0.18"/>
+    <circle cx="0.000" cy="-3.600" r="1.100" fill="#f59e0b" stroke="#fde68a" stroke-width="0.18"/>
+    <circle cx="5.000" cy="-5.700" r="1.100" fill="#f59e0b" stroke="#fde68a" stroke-width="0.18"/>
+    <circle cx="19.000" cy="-3.600" r="1.100" fill="#f59e0b" stroke="#fde68a" stroke-width="0.18"/>
+    <circle cx="24.000" cy="-5.700" r="1.100" fill="#f59e0b" stroke="#fde68a" stroke-width="0.18"/>
+    <circle cx="-19.000" cy="15.400" r="1.100" fill="#f59e0b" stroke="#fde68a" stroke-width="0.18"/>
+    <circle cx="-14.000" cy="13.300" r="1.100" fill="#f59e0b" stroke="#fde68a" stroke-width="0.18"/>
+    <circle cx="0.000" cy="15.400" r="1.100" fill="#f59e0b" stroke="#fde68a" stroke-width="0.18"/>
+    <circle cx="5.000" cy="13.300" r="1.100" fill="#f59e0b" stroke="#fde68a" stroke-width="0.18"/>
+    <circle cx="19.000" cy="15.400" r="1.100" fill="#f59e0b" stroke="#fde68a" stroke-width="0.18"/>
+    <circle cx="24.000" cy="13.300" r="1.100" fill="#f59e0b" stroke="#fde68a" stroke-width="0.18"/>
+    <circle cx="5.690" cy="-10.600" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="8.230" cy="-10.600" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="10.770" cy="-10.600" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="13.310" cy="-10.600" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="5.690" cy="-13.140" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="8.230" cy="-13.140" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="10.770" cy="-13.140" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="13.310" cy="-13.140" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="-11.430" cy="27.240" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="11.430" cy="27.240" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="-11.430" cy="24.700" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="11.430" cy="24.700" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="-11.430" cy="22.160" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="11.430" cy="22.160" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="-11.430" cy="19.620" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="11.430" cy="19.620" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="-11.430" cy="17.080" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="11.430" cy="17.080" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="-11.430" cy="14.540" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="11.430" cy="14.540" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="-11.430" cy="12.000" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="11.430" cy="12.000" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="-11.430" cy="9.460" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="11.430" cy="9.460" r="0.875" fill="#ea580c" stroke="#fed7aa" stroke-width="0.18"/>
+    <circle cx="-8.890" cy="27.240" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="8.890" cy="27.240" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="-8.890" cy="24.700" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="8.890" cy="24.700" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="-8.890" cy="22.160" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="8.890" cy="22.160" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="-8.890" cy="19.620" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="8.890" cy="19.620" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="-8.890" cy="17.080" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="8.890" cy="17.080" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="-8.890" cy="14.540" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="8.890" cy="14.540" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="-8.890" cy="12.000" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="8.890" cy="12.000" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="-8.890" cy="9.460" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="8.890" cy="9.460" r="0.875" fill="none" stroke="#fb923c" stroke-width="0.15" stroke-dasharray="0.4,0.3" opacity="0.65"/>
+    <circle cx="-2.540" cy="-0.500" r="1.200" fill="#22c55e" stroke="#bbf7d0" stroke-width="0.18"/>
+    <circle cx="2.540" cy="-0.500" r="1.200" fill="#22c55e" stroke="#bbf7d0" stroke-width="0.18"/>
+  </g>
+  <g id="drills-1-32-endmill">
+    <circle cx="-19.000" cy="-3.600" r="0.600" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="-14.000" cy="-5.700" r="0.600" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="0.000" cy="-3.600" r="0.600" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="5.000" cy="-5.700" r="0.600" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="19.000" cy="-3.600" r="0.600" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="24.000" cy="-5.700" r="0.600" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="-19.000" cy="15.400" r="0.600" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="-14.000" cy="13.300" r="0.600" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="0.000" cy="15.400" r="0.600" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="5.000" cy="13.300" r="0.600" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="19.000" cy="15.400" r="0.600" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="24.000" cy="13.300" r="0.600" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="5.690" cy="-10.600" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="8.230" cy="-10.600" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="10.770" cy="-10.600" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="13.310" cy="-10.600" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="5.690" cy="-13.140" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="8.230" cy="-13.140" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="10.770" cy="-13.140" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="13.310" cy="-13.140" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="-11.430" cy="27.240" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="11.430" cy="27.240" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="-11.430" cy="24.700" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="11.430" cy="24.700" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="-11.430" cy="22.160" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="11.430" cy="22.160" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="-11.430" cy="19.620" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="11.430" cy="19.620" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="-11.430" cy="17.080" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="11.430" cy="17.080" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="-11.430" cy="14.540" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="11.430" cy="14.540" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="-11.430" cy="12.000" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="11.430" cy="12.000" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="-11.430" cy="9.460" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="11.430" cy="9.460" r="0.475" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="-2.540" cy="-0.500" r="0.500" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+    <circle cx="2.540" cy="-0.500" r="0.500" fill="#0f172a" stroke="#ffffff" stroke-width="0.08"/>
+  </g>
+  <g id="drills-1-16-endmill">
+    <circle cx="-19.000" cy="-9.500" r="1.700" fill="#0f172a" stroke="#38bdf8" stroke-width="0.22"/>
+    <circle cx="0.000" cy="-9.500" r="1.700" fill="#0f172a" stroke="#38bdf8" stroke-width="0.22"/>
+    <circle cx="19.000" cy="-9.500" r="1.700" fill="#0f172a" stroke="#38bdf8" stroke-width="0.22"/>
+    <circle cx="-19.000" cy="9.500" r="1.700" fill="#0f172a" stroke="#38bdf8" stroke-width="0.22"/>
+    <circle cx="0.000" cy="9.500" r="1.700" fill="#0f172a" stroke="#38bdf8" stroke-width="0.22"/>
+    <circle cx="19.000" cy="9.500" r="1.700" fill="#0f172a" stroke="#38bdf8" stroke-width="0.22"/>
+  </g>
+  <g id="board-outline">
+    <rect x="-35" y="-35" width="70" height="70" fill="none" stroke="#4ade80" stroke-width="0.35"/>
+  </g>
+  <g id="annotations" font-family="monospace" fill="#cbd5e1">
+    <text x="0" y="-48.2" text-anchor="middle" font-size="2.3" font-weight="bold" fill="#f8fafc">70×70 mm 1-Sided CNC PCB (Fix A · Front View · Copper on Back)</text>
+    <text x="9.5" y="-42.2" text-anchor="middle" font-size="1.8" fill="#fef08a">SMA +9.5</text>
+    <text x="0" y="39.6" text-anchor="middle" font-size="1.8" fill="#e2e8f0">USB-C (X=0)</text>
+    <text x="-2.54" y="-2.2" text-anchor="middle" font-size="1.6" fill="#86efac">5V</text>
+    <text x="2.54" y="-2.2" text-anchor="middle" font-size="1.6" fill="#86efac">GND</text>
+    <text x="-43" y="44.5" font-size="1.85" fill="#94a3b8">CNC Drills:  ● Ø0.95/1.20mm = 1/32" endmill (38 holes)   ○ Ø3.40mm = 1/16" or 1/8" (6 holes)</text>
+    <text x="-43" y="47.4" font-size="1.85" fill="#94a3b8">Isolation:   60° V-bit (~0.25mm kerf)   Outline: 70×70mm (1/16" or 1/8")   Min gap: +0.88mm</text>
+    <text x="-43" y="50.3" font-size="1.75" fill="#64748b">Note: Dashed S2 inner rows optional (outer 16 pins suffice). Mirror X before milling back copper.</text>
+  </g>
+</svg>
