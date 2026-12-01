@@ -75,11 +75,14 @@ def build_carbide_svg(out_path):
         br.ROUTES,
         br.PADS,
         br.NPTH_HOLES,
-        wifi_ko=(-11.0, 11.0, -7.5, 0.5),
+        wifi_ko=br.WIFI_KO,
     )
     keep_parts.extend(pour_polys)
 
     copper_keep = unary_union(keep_parts).intersection(board_full)
+    wx0, wx1, wy0, wy1 = br.WIFI_KO
+    wifi_cu_area = copper_keep.intersection(box(wx0, wy0, wx1, wy1)).area
+    assert wifi_cu_area == 0.0, f"Copper found inside Wi-Fi window: {wifi_cu_area:.3f} mm²!"
     copper_remove = clear_frame.difference(copper_keep)
 
     # Simplify gently (0.015 mm tolerance — invisible to CNC, clean light SVG)

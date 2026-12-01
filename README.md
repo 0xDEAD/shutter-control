@@ -47,14 +47,14 @@ Zero strapping pins (`GPIO0/45/46`), zero USB pins (`GPIO19/20`), and zero onboa
 | Function | Net | External-SMA Variant | Internal-Antenna Variant |
 | :--- | :--- | :--- | :--- |
 | CC1101 SPI SCK | `CC_SCK` | `GPIO5` | `GPIO11` |
-| CC1101 SPI MISO | `CC_MISO` | `GPIO33` | `GPIO12` |
-| CC1101 SPI MOSI | `CC_MOSI` | `GPIO37` | `GPIO7` |
-| CC1101 SPI CSN | `CC_CSN` | `GPIO39` | `GPIO16` |
-| CC1101 GDO0 | `CC_GDO0` | `GPIO3` | `GPIO9` |
-| CC1101 GDO2 | `CC_GDO2` | `GPIO35` | `GPIO5` |
-| Shutter 1 Up / Down | `SW1` / `SW4` | `GPIO16` / `GPIO18` | `GPIO37` / `GPIO18` |
-| Shutter 2 Up / Down | `SW2` / `SW5` | `GPIO9` / `GPIO7` | `GPIO35` / `GPIO33` |
-| Shutter 3 Up / Down | `SW3` / `SW6` | `GPIO11` / `GPIO12` | `GPIO39` / `GPIO3` |
+| CC1101 SPI MISO | `CC_MISO` | `GPIO39` | `GPIO12` |
+| CC1101 SPI MOSI | `CC_MOSI` | `GPIO33` | `GPIO7` |
+| CC1101 SPI CSN | `CC_CSN` | `GPIO16` | `GPIO16` |
+| CC1101 GDO0 | `CC_GDO0` | `GPIO9` | `GPIO9` |
+| CC1101 GDO2 | `CC_GDO2` | `GPIO37` | `GPIO5` |
+| Shutter 1 Up / Down | `SW1` / `SW4` | `GPIO18` / `GPIO35` | `GPIO37` / `GPIO18` |
+| Shutter 2 Up / Down | `SW2` / `SW5` | `GPIO3` / `GPIO7` | `GPIO35` / `GPIO33` |
+| Shutter 3 Up / Down | `SW3` / `SW6` | `GPIO12` / `GPIO11` | `GPIO39` / `GPIO3` |
 
 ---
 
