@@ -1,33 +1,35 @@
 #!/usr/bin/env python3
 """
-Generate a Carbide Create-ready CAM SVG for the External-SMA 1-Sided CNC PCB.
+Generate Carbide Create-ready CAM SVGs for BOTH 1-Sided CNC PCB variants:
+  1. External-SMA PCB     -> pcb/external-sma/kailh_choc_pcb_routed_carbide.svg
+  2. Internal-Antenna PCB -> pcb/internal-antenna/kailh_choc_pcb_internal_carbide.svg
 
-Unlike visualization SVGs (which draw traces as stroked centerlines), this file
-contains ONLY exact closed vector regions to REMOVE, organized cleanly by
+Unlike visualization SVGs (which draw traces as stroked centerlines), these files
+contain ONLY exact closed vector regions to REMOVE, organized cleanly by
 router bit and cut depth (zero text, zero silkscreen, zero open paths):
 
   1. op1_vbit60_and_1_16_z0.15mm_copper_remove  (Red)
        -> Carbide Create: Advanced VCarve | Max Depth = 0.15 mm
        -> V-Bit: 60 deg V-bit | Enable Area Pocket Tool: 1/16" endmill
        -> Contains exact boolean-unioned closed outlines of ALL traces, pads,
-          and GND pour islands nested inside the 69.6 x 69.6 mm copper clear
-          frame (100% verified even-odd nesting!).
+          and GND pour islands nested inside the 0.20 mm inset copper-clear
+          frame (100% verified even-odd nesting + 0.000 mm² copper in Wi-Fi window!).
   2. op2_endmill_1_32_z1.70mm_drills_small      (Blue)
        -> Carbide Create: Pocket | Max Depth = 1.70 mm | Tool: 1/32" endmill
-       -> 42x component & jumper through-holes (Ø 0.95 - 1.20 mm).
+       -> Component & jumper through-holes (Ø 0.95 - 1.20 mm).
   3. op3_endmill_1_16_z1.70mm_drills_choc       (Cyan)
        -> Carbide Create: Pocket | Max Depth = 1.70 mm | Tool: 1/16" endmill
        -> 6x Kailh Choc V1 center post holes (Ø 3.40 mm).
-  4. op4_endmill_1_8_z1.70mm_board_cutout       (Green)
+  4. op4_endmill_1_8_z1.70mm_board_cutout       (Green, External-SMA)
+     op4_endmill_1_16_z1.70mm_board_cutout      (Green, Internal-Antenna notched)
        -> Carbide Create: Contour (Outside/Right + tabs) | Max Depth = 1.70 mm
-       -> Tool: 1/8" (or 1/16") endmill | Exact 70.0 x 70.0 mm outer cutout.
+       -> Exact board perimeter (70x70 mm rect, or 70x70 mm with 12x45 mm 433 MHz notch).
 
 Coordinate System:
   - 1:1 mm Back-Copper View (Direct CNC Mill — DO NOT MIRROR!)
   - width="70mm" height="70mm" viewBox="0 0 70 70"
   - Stock origin (0, 0) = bottom-left of 70 x 70 mm FR4 blank in Carbide Create.
 """
-import os
 import sys
 from pathlib import Path
 from shapely.geometry import LineString, Point, Polygon, box
@@ -37,6 +39,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_DIR = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
+import build_internal_pcb as bi
 import build_routed_pcb as br
 import gnd_pour as gp
 
@@ -51,38 +54,49 @@ def ring_to_svg_path(coords):
     return "M " + " L ".join(f"{x:.3f},{y:.3f}" for x, y in pts) + " Z"
 
 
-def build_carbide_svg(out_path):
-    # Inset copper-clear frame by 0.20 mm from 70x70 cutout so op1 & op4 never overlap
-    clear_frame = box(-34.8, -34.8, 34.8, 34.8)
-    board_full = box(-35.0, -35.0, 35.0, 35.0)
+def build_carbide_svg(
+    mod,
+    board_pts,
+    out_path,
+    title,
+    op4_id="op4_endmill_1_8_z1.70mm_board_cutout",
+    notch_box=None,
+):
+    board_full = Polygon(board_pts)
+    # Inset copper-clear frame by 0.20 mm from outer/notch cutout so op1 & op4 never overlap
+    clear_frame = board_full.buffer(-0.20, join_style=2)
 
     # 1. Exact boolean union of ALL copper to KEEP (traces + pads + GND pour)
     keep_parts = []
-    for net, polys in br.ROUTES.items():
-        tw = br.TRACE_PWR if net in ("GND", "3V3", "5V") else br.TRACE_SIG
+    for net, polys in mod.ROUTES.items():
+        tw = mod.TRACE_PWR if net in ("GND", "3V3", "5V") else mod.TRACE_SIG
         for poly in polys:
             keep_parts.append(
                 LineString(poly).buffer(tw / 2.0, cap_style=1, join_style=1, resolution=12)
             )
-    for pid, (px, py, dd, pd, net) in br.PADS.items():
+    for pid, (px, py, dd, pd, net) in mod.PADS.items():
         if pid == "E07_1_GND":
             keep_parts.append(box(px - pd / 2.0, py - pd / 2.0, px + pd / 2.0, py + pd / 2.0))
         else:
             keep_parts.append(Point(px, py).buffer(pd / 2.0, resolution=16))
 
     pour_polys, pour_m = gp.build_gnd_pour(
-        [(-35, -35), (35, -35), (35, 35), (-35, 35)],
-        br.ROUTES,
-        br.PADS,
-        br.NPTH_HOLES,
-        wifi_ko=br.WIFI_KO,
+        board_pts,
+        mod.ROUTES,
+        mod.PADS,
+        mod.NPTH_HOLES,
+        wifi_ko=mod.WIFI_KO,
     )
     keep_parts.extend(pour_polys)
 
     copper_keep = unary_union(keep_parts).intersection(board_full)
-    wx0, wx1, wy0, wy1 = br.WIFI_KO
+    wx0, wx1, wy0, wy1 = mod.WIFI_KO
     wifi_cu_area = copper_keep.intersection(box(wx0, wy0, wx1, wy1)).area
     assert wifi_cu_area == 0.0, f"Copper found inside Wi-Fi window: {wifi_cu_area:.3f} mm²!"
+    if notch_box is not None:
+        notch_cu_area = copper_keep.intersection(notch_box).area
+        assert notch_cu_area == 0.0, f"Copper found inside 433 MHz notch: {notch_cu_area:.3f} mm²!"
+
     copper_remove = clear_frame.difference(copper_keep)
 
     # Simplify gently (0.015 mm tolerance — invisible to CNC, clean light SVG)
@@ -103,12 +117,12 @@ def build_carbide_svg(out_path):
         for hole in poly.interiors:
             loops.append(Polygon(hole))
 
-    # Spot-check even-odd parity on every pad center, trace midpoint, and remove sample point
-    for pid, (px, py, dd, pd, net) in br.PADS.items():
+    # Spot-check even-odd parity on every pad center, trace midpoint, Wi-Fi window center, and remove sample point
+    for pid, (px, py, dd, pd, net) in mod.PADS.items():
         pt = Point(px, py)
         cnt = sum(1 for lp in loops if lp.contains(pt))
         assert cnt % 2 == 0, f"Even-odd error: pad {pid} would be removed (cnt={cnt})!"
-    for net, polys in br.ROUTES.items():
+    for net, polys in mod.ROUTES.items():
         for poly in polys:
             for i in range(len(poly) - 1):
                 mx = 0.5 * (poly[i][0] + poly[i + 1][0])
@@ -116,6 +130,9 @@ def build_carbide_svg(out_path):
                 pt = Point(mx, my)
                 cnt = sum(1 for lp in loops if lp.contains(pt))
                 assert cnt % 2 == 0, f"Even-odd error: trace {net} would be removed (cnt={cnt})!"
+    wifi_center = Point(0.5 * (wx0 + wx1), 0.5 * (wy0 + wy1))
+    wifi_cnt = sum(1 for lp in loops if lp.contains(wifi_center))
+    assert wifi_cnt % 2 == 1, f"Even-odd error: Wi-Fi window center not milled (cnt={wifi_cnt})!"
     for poly in rem_polys:
         rp = poly.representative_point()
         cnt = sum(1 for lp in loops if lp.contains(rp))
@@ -127,9 +144,7 @@ def build_carbide_svg(out_path):
     L.append(
         '<svg xmlns="http://www.w3.org/2000/svg" width="70mm" height="70mm" viewBox="0 0 70 70">'
     )
-    L.append(
-        "  <title>External-SMA 1-Sided CNC PCB — Carbide Create CAM (Areas to Remove per Bit &amp; Depth)</title>"
-    )
+    L.append(f"  <title>{title}</title>")
 
     # Op 1: Copper removal (60° V-bit + 1/16" Area Pocket in Advanced VCarve, Z = 0.15 mm)
     L.append(
@@ -148,7 +163,7 @@ def build_carbide_svg(out_path):
     L.append(
         '  <g id="op2_endmill_1_32_z1.70mm_drills_small" fill="none" stroke="#3b82f6" stroke-width="0.12">'
     )
-    for pid, (px, py, dd, pd, net) in br.PADS.items():
+    for pid, (px, py, dd, pd, net) in mod.PADS.items():
         cx, cy = to_cc(px, py)
         L.append(f'    <circle cx="{cx:.3f}" cy="{cy:.3f}" r="{dd / 2.0:.3f}"/>')
     L.append("  </g>")
@@ -157,34 +172,68 @@ def build_carbide_svg(out_path):
     L.append(
         '  <g id="op3_endmill_1_16_z1.70mm_drills_choc" fill="none" stroke="#06b6d4" stroke-width="0.12">'
     )
-    for hn, hx, hy, hd in br.NPTH_HOLES:
+    for hn, hx, hy, hd in mod.NPTH_HOLES:
         cx, cy = to_cc(hx, hy)
         L.append(f'    <circle cx="{cx:.3f}" cy="{cy:.3f}" r="{hd / 2.0:.3f}"/>')
     L.append("  </g>")
 
-    # Op 4: Board perimeter cutout (1/8" or 1/16" endmill, Outside Contour + tabs, Z = 1.70 mm)
+    # Op 4: Board perimeter cutout (Outside Contour + tabs, Z = 1.70 mm)
     L.append(
-        '  <g id="op4_endmill_1_8_z1.70mm_board_cutout" fill="none" stroke="#22c55e" stroke-width="0.15">'
+        f'  <g id="{op4_id}" fill="none" stroke="#22c55e" stroke-width="0.15">'
     )
-    L.append('    <rect x="0.000" y="0.000" width="70.000" height="70.000"/>')
+    if len(board_pts) == 4:
+        L.append('    <rect x="0.000" y="0.000" width="70.000" height="70.000"/>')
+    else:
+        L.append(f'    <path d="{ring_to_svg_path(board_full.exterior.coords)}"/>')
     L.append("  </g>")
     L.append("</svg>")
 
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(L) + "\n", encoding="utf-8")
+    cutout_desc = "70x70 rect" if len(board_pts) == 4 else "70x70 notched (12x45mm 433MHz cutout)"
     print(
         f"CAM SVG PASS: {out_path} | op1={loop_count} closed loops "
         f"({len(rem_polys)} remove regions, {loop_count - len(rem_polys)} merged trace/pad/pour outlines, "
-        f"remove area={copper_remove_s.area:.1f} mm², keep area={copper_keep.area:.1f} mm²) | "
-        f"op2={len(br.PADS)} drills | op3={len(br.NPTH_HOLES)} Choc holes | op4=70x70 cutout"
+        f"remove area={copper_remove_s.area:.1f} mm², keep area={copper_keep.area:.1f} mm², Wi-Fi Cu=0.000 mm²) | "
+        f"op2={len(mod.PADS)} drills | op3={len(mod.NPTH_HOLES)} Choc holes | op4={cutout_desc}"
     )
     return rem_polys, copper_keep
 
 
 if __name__ == "__main__":
-    repo_svg = REPO_DIR / "pcb/external-sma/kailh_choc_pcb_routed_carbide.svg"
-    home_svg = Path("/home/antigravity/kailh_choc_pcb_routed_carbide.svg")
-    build_carbide_svg(repo_svg)
-    home_svg.write_text(repo_svg.read_text(encoding="utf-8"), encoding="utf-8")
-    print(f"Copied to: {home_svg}")
+    # 1. External-SMA Variant
+    ext_svg = REPO_DIR / "pcb/external-sma/kailh_choc_pcb_routed_carbide.svg"
+    build_carbide_svg(
+        br,
+        [(-35, -35), (35, -35), (35, 35), (-35, 35)],
+        ext_svg,
+        "External-SMA 1-Sided CNC PCB — Carbide Create CAM (Areas to Remove per Bit &amp; Depth)",
+        op4_id="op4_endmill_1_8_z1.70mm_board_cutout",
+    )
+    Path("/home/antigravity/kailh_choc_pcb_routed_carbide.svg").write_text(
+        ext_svg.read_text(encoding="utf-8"), encoding="utf-8"
+    )
+
+    # 2. Internal-Antenna Variant (12 x 45 mm 433 MHz PCB Notch + 22 x 8 mm Wi-Fi Copper Rubout)
+    int_svg = REPO_DIR / "pcb/internal-antenna/kailh_choc_pcb_internal_carbide.svg"
+    int_board_pts = [
+        (-35, -35),
+        (35, -35),
+        (35, bi.NOTCH_Y),
+        (bi.NOTCH_X, bi.NOTCH_Y),
+        (bi.NOTCH_X, 35),
+        (-35, 35),
+    ]
+    build_carbide_svg(
+        bi,
+        int_board_pts,
+        int_svg,
+        "Internal-Antenna 1-Sided CNC PCB — Carbide Create CAM (Notched + Wi-Fi Clear, Areas to Remove per Bit &amp; Depth)",
+        op4_id="op4_endmill_1_16_z1.70mm_board_cutout",
+        notch_box=box(bi.NOTCH_X, bi.NOTCH_Y, 35.0, 35.0),
+    )
+    Path("/home/antigravity/kailh_choc_pcb_internal_carbide.svg").write_text(
+        int_svg.read_text(encoding="utf-8"), encoding="utf-8"
+    )
+

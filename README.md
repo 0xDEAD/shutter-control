@@ -8,7 +8,7 @@ Custom **80 × 80 × 20.5 mm** smart-home 6-button controller sized to match a s
 
 | Variant | Antenna | USB-C Position | PCB Special Features | Directory |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. External-SMA Wall Case** | External SMA-K exiting top (`+9.5 mm`, vertical drop-in stepped U-slot + closing tongue) | Bottom centered (`X = 0`) | `70 × 70 mm` B.Cu + `63.3%` GND pour (`3,102 mm²`), `1` front wire bridge (`JP1`) | `cad/external-sma/`, `pcb/external-sma/` |
+| **1. External-SMA Wall Case** | External SMA-K exiting top (`+9.5 mm`, vertical drop-in stepped U-slot + closing tongue) | Bottom centered (`X = 0`) | `70 × 70 mm` B.Cu, `22 × 7.5 mm` **2.4 GHz Wi-Fi copper-free window**, `54.5%` GND pour (`2,668 mm²`), `1` front wire bridge (`JP1`) | `cad/external-sma/`, `pcb/external-sma/` |
 | **2. Internal-Antenna Wall Case** | Internal mini stubby (`≤ 36 mm`) tucked inside left bay behind a **solid top wall** | Bottom offset right (`X = +21.5 mm`) | `12 × 45 mm` **433 MHz PCB notch**, `22 × 8 mm` **2.4 GHz Wi-Fi copper-free rubout**, `54.5%` GND pour (`2,378 mm²`) | `cad/internal-antenna/`, `pcb/internal-antenna/` |
 | **3. Modular 22° Desk Stand** | Compatible with **both** wall cases unchanged | Rear-mounted 5 V USB-C breakout (`5V/GND` routed through rear slot) | Reuses either PCB & wall case unchanged; hidden ballast bin + silicone foot dimples | `cad/desk-stand/` |
 
@@ -58,15 +58,17 @@ Zero strapping pins (`GPIO0/45/46`), zero USB pins (`GPIO19/20`), and zero onboa
 
 ---
 
-## Hobby-CNC Milling Guide
+## Hobby-CNC Milling Guide (Carbide Create CAM SVGs)
 
-All routed SVGs are **1:1 mm Back-Copper (`B.Cu`) View** ready for direct CAM import (FlatCAM / Candle / Carbide Create) with `0` DRC violations:
-- **Trace widths:** `0.65 mm` signals, `0.85 mm` power (`3V3`, `5V`, `GND`)
-- **Clearances:** `≥ 0.50 mm` trace/pad, `0.75 mm` GND pour isolation, `0.65 mm` GND pad thermal-relief moats, `0` floating copper islands
-- **Recommended Tooling:**
-  1. **`60°` V-bit:** Isolation-mill `copper-gnd-pour-back` + `copper-traces-back` + `copper-pads-back` (2–3 passes to clear the `0.75 mm` isolation channels)
-  2. **`1/32"` (`0.794 mm`) endmill:** Helical-bore all component/jumper drills (`Ø 0.95–1.20 mm`, `drills-1-32-endmill`)
-  3. **`1/16"` (`1.588 mm`) or `1/8"` (`3.175 mm`) endmill:** Pocket out `wifi-copper-keepout-rubout` (`0.10–0.15 mm` deep to bare FR4), bore 6× `Ø 3.40 mm` Choc center posts (`drills-1-16-endmill`), and cut `board-outline` (including the `12 × 45 mm` 433 MHz notch on the internal variant)
+Both variants include **vector-only Carbide Create CAM SVGs** (`70 × 70 mm` 1:1 Back-Copper View, do not mirror — zero text, zero open paths, exact boolean-unioned closed outlines organized by router bit and depth):
+- **External-SMA:** `pcb/external-sma/kailh_choc_pcb_routed_carbide.svg` (`28` copper loops, `44` small drills, `6` Choc holes, `70 × 70 mm` cutout)
+- **Internal-Antenna:** `pcb/internal-antenna/kailh_choc_pcb_internal_carbide.svg` (`33` copper loops, `48` small drills, `6` Choc holes, `70 × 70 mm` notched cutout with `12 × 45 mm` 433 MHz bay)
+
+### Toolpath Setup in Carbide Create
+1. **`op1_vbit60_and_1_16_z0.15mm_copper_remove` (Red):** **Advanced VCarve**, `Max Depth = 0.15 mm`, `60°` V-bit + **Area Pocket Tool (`1/16"` endmill)** — mills all trace/pad/pour isolation channels AND clears the `22 × 7.5 mm` / `22 × 8 mm` 2.4 GHz Wi-Fi antenna window to bare FR4 (`0.000 mm²` copper).
+2. **`op2_endmill_1_32_z1.70mm_drills_small` (Blue):** **Pocket**, `Max Depth = 1.70 mm`, `1/32"` (`0.794 mm`) endmill — bores all component & jumper drills (`Ø 0.95–1.20 mm`).
+3. **`op3_endmill_1_16_z1.70mm_drills_choc` (Cyan):** **Pocket**, `Max Depth = 1.70 mm`, `1/16"` (`1.588 mm`) endmill — bores 6× `Ø 3.40 mm` Kailh Choc V1 center post holes.
+4. **`op4_endmill_*_z1.70mm_board_cutout` (Green):** **Contour (Outside / Right + 4 tabs)**, `Max Depth = 1.70 mm`, `1/8"` (External-SMA) or `1/16"` (Internal-Antenna, crisp notch corner) endmill — cuts the outer perimeter (and the `12 × 45 mm` 433 MHz antenna notch on the internal variant).
 
 ---
 
