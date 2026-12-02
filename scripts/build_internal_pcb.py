@@ -46,7 +46,34 @@ SW_BACK = {
     "SW5": (  0.0, -9.5),  # Front Bot-Mid   (Shutter 2 Down)
     "SW6": (-19.0, -9.5),  # Front Bot-Right (Shutter 3 Down)
 }
-NPTH_HOLES = [(f"{k}_PEG", x, y, 3.40) for k, (x, y) in SW_BACK.items()]
+# Vertical switch orientations (90 deg CCW or 270 deg CW in Front View — 180 deg apart so
+# ALL 6 keycap stems align identically vertically, fit existing 14x14 mm front-plate cutouts,
+# and keep ALL 18 switch NPTH holes >= 3.05 mm inside the solid PCB away from the 433 MHz notch!)
+SW_ROT_DEG = {
+    "SW1":  90,
+    "SW2":  90,
+    "SW3":  90,
+    "SW4":  90,
+    "SW5": 270,
+    "SW6":  90,
+}
+
+def choc_back_offset(xf, yf, rot_deg):
+    """Map Front-View (+X right, +Y up) Choc V1 feature -> Back-View (-X_rot, +Y_rot)."""
+    rad = math.radians(rot_deg)
+    xr = xf * math.cos(rad) - yf * math.sin(rad)
+    yr = xf * math.sin(rad) + yf * math.cos(rad)
+    return (round(-xr, 3), round(yr, 3))
+
+# All 18 switch NPTH holes: 6x Ø3.40 mm center boss + 12x Ø1.90 mm side stabilizer pins (±5.50 mm)
+NPTH_HOLES = []
+for k, (cx, cy) in SW_BACK.items():
+    rot = SW_ROT_DEG[k]
+    NPTH_HOLES.append((f"{k}_PEG", cx, cy, 3.40))
+    s1 = choc_back_offset(-5.5, 0.0, rot)
+    s2 = choc_back_offset( 5.5, 0.0, rot)
+    NPTH_HOLES.append((f"{k}_STAB1", round(cx + s1[0], 3), round(cy + s1[1], 3), 1.90))
+    NPTH_HOLES.append((f"{k}_STAB2", round(cx + s2[0], 3), round(cy + s2[1], 3), 1.90))
 
 # E07-M1101D-SMA in BACK VIEW (chip-side up, SMA pointing +Y, X_back = +29.0)
 E07_PINS = {
@@ -60,14 +87,14 @@ E07_PINS = {
     "E07_8_GDO2": (E07_X + 3.81, E07_Y_BOT + 4.14, "CC_GDO2"),  # (+32.81, -24.86)
 }
 
-# Switch pins in BACK VIEW: Pin1=(cx, cy-5.9), Pin2=(cx-5.0, cy-3.8)
+# Verified Kailh Choc V1 (PG1350) Front-View electrical pins: Pin1=(0, -5.9), Pin2=(-5.0, -3.8)
 SW_PIN_NETS = {
-    "SW1": ("GND", "SW1"),  # Pin1=(+19,+3.6)=GND,  Pin2=(+14,+5.7)=SW1
-    "SW2": ("GND", "SW2"),  # Pin1=(  0,+3.6)=GND,  Pin2=( -5,+5.7)=SW2
-    "SW3": ("SW3", "GND"),  # Pin1=(-19,+3.6)=SW3,  Pin2=(-24,+5.7)=GND
-    "SW4": ("GND", "SW4"),  # Pin1=(+19,-15.4)=GND, Pin2=(+14,-13.3)=SW4
-    "SW5": ("GND", "SW5"),  # Pin1=(  0,-15.4)=GND, Pin2=( -5,-13.3)=SW5
-    "SW6": ("GND", "SW6"),  # Pin1=(-19,-15.4)=GND, Pin2=(-24,-13.3)=SW6
+    "SW1": ("SW1", "GND"),  #  90 deg -> P1=(+13.1,+9.5)=SW1,  P2=(+15.2, +4.5)=GND
+    "SW2": ("SW2", "GND"),  #  90 deg -> P1=( -5.9,+9.5)=SW2,  P2=( -3.8, +4.5)=GND
+    "SW3": ("GND", "SW3"),  #  90 deg -> P1=(-24.9,+9.5)=GND,  P2=(-22.8, +4.5)=SW3
+    "SW4": ("SW4", "GND"),  #  90 deg -> P1=(+13.1,-9.5)=SW4,  P2=(+15.2,-14.5)=GND
+    "SW5": ("GND", "SW5"),  # 270 deg -> P1=( +5.9,-9.5)=GND,  P2=( +3.8, -4.5)=SW5
+    "SW6": ("SW6", "GND"),  #  90 deg -> P1=(-24.9,-9.5)=SW6,  P2=(-22.8,-14.5)=GND
 }
 
 # Verified Wemos / Lolin S2 Mini V1.0.0 outer 16-pin assignment (100% safe GPIOs!)
@@ -101,8 +128,11 @@ for nm, (x, y, net) in E07_PINS.items():
     PADS[nm] = (x, y, 0.95, 1.75, net)
 for sw, (cx, cy) in SW_BACK.items():
     n1, n2 = SW_PIN_NETS[sw]
-    PADS[f"{sw}_1"] = (cx, cy - 5.9, 1.20, 2.20, n1)
-    PADS[f"{sw}_2"] = (cx - 5.0, cy - 3.8, 1.20, 2.20, n2)
+    rot = SW_ROT_DEG[sw]
+    p1 = choc_back_offset( 0.0, -5.9, rot)
+    p2 = choc_back_offset(-5.0, -3.8, rot)
+    PADS[f"{sw}_1"] = (round(cx + p1[0], 3), round(cy + p1[1], 3), 1.30, 2.25, n1)
+    PADS[f"{sw}_2"] = (round(cx + p2[0], 3), round(cy + p2[1], 3), 1.30, 2.25, n2)
 
 # Rear 5V / GND pads near open center-bottom right beside S2_VBUS & S2_GND
 PADS["PWR_5V"]  = (-5.5, -26.80, 1.00, 2.20, "5V")
@@ -123,7 +153,7 @@ PADS["JP2_R"] = (  4.0, -18.30, 1.00, 2.00, "CC_GDO2")
 PADS["JP2_L"] = (-15.0, -18.30, 1.00, 2.00, "CC_GDO2")
 PADS["JP3_R"] = (  4.0, -20.80, 1.00, 2.00, "CC_MOSI")
 PADS["JP3_L"] = (-15.0, -20.80, 1.00, 2.00, "CC_MOSI")
-PADS["JP4_T"] = (  9.5, -15.40, 1.00, 2.00, "GND")
+PADS["JP4_T"] = (  9.5, -14.50, 1.00, 2.00, "GND")
 PADS["JP4_B"] = (  9.5, -24.70, 1.00, 2.00, "GND")
 
 JUMPERS = [
@@ -151,15 +181,14 @@ ROUTES = {
     "GND": [
         # Bottom GND bus: S2_GND -> PWR_GND -> JP4_B -> drop to Y=-27.40 -> C1_GND -> E07_1_GND
         [P("S2_GND"), P("PWR_GND"), P("JP4_B"), (12.8, -24.70), (15.5, -27.40), P("C1_GND"), P("E07_1_GND")],
-        # Switch bank GND rail (connected via JP4): SW5_1 -> JP4_T -> SW4_1
-        [P("SW5_1"), P("JP4_T"), P("SW4_1")],
-        # Right GND spine along X = +21.85 (+0.725 mm clear of SW4/SW1 PEG AND +0.725 mm inside +23.0 notch!)
-        [P("SW4_1"), (20.4, -15.4), (21.85, -13.95), (21.85, 2.15), (20.4, 3.6), P("SW1_1")],
-        [P("SW1_1"), P("SW2_1")],
-        # Top GND ring along Y = +20.0 -> SW3_2
-        [(21.85, 2.15), (21.85, 18.8), (20.65, 20.0), (-26.5, 20.0), (-27.8, 18.7), (-27.8, 6.8), (-26.7, 5.7), P("SW3_2")],
-        # SW6_1 GND drops inside S2 body along X = -12.35 straight into S2_GND!
-        [P("SW6_1"), (-12.35, -15.4), (-12.35, -24.70), P("S2_GND")],
+        # Switch bank GND tree (connected via JP4): SW5_1 -> JP4_T -> SW4_2 -> X=+15.2 -> SW1_2
+        [P("SW5_1"), (5.9, -13.0), (7.4, -14.5), P("JP4_T"), P("SW4_2"), P("SW1_2")],
+        # SW2_2 -> Y=+1.8 (below SW2_STAB1!) -> SW1_2
+        [P("SW2_2"), (-3.8, 2.8), (-2.8, 1.8), (12.5, 1.8), P("SW1_2")],
+        # Top GND ring: SW1_2 -> Y=+1.8 (below SW1_STAB1!) -> X=+21.80 -> Y=+20.2 -> X=-24.9 -> SW3_1
+        [P("SW1_2"), (15.2, 1.8), (20.6, 1.8), (21.80, 3.0), (21.80, 19.0), (20.60, 20.2), (-23.7, 20.2), (-24.9, 19.0), P("SW3_1")],
+        # SW6_2 GND jogs cleanly at Y=-12.6 (between SW6_PEG & SW6_STAB1!) -> X=-12.35 straight into S2_GND!
+        [P("SW6_2"), (-20.9, -12.6), (-12.35, -12.6), (-12.35, -24.70), P("S2_GND")],
     ],
 
     # CC1101 Bottom Highway (3 parallel lanes below E07 Row 1 & S2_VBUS; miter-staggered cleanly past C1_GND & JP1_B!)
@@ -186,28 +215,29 @@ ROUTES = {
         [P("JP2_L"), (-23.6, -18.30), (-24.8, -17.10), (-24.8, -15.7), (-25.96, -14.54), P("S2_GPIO5")],
     ],
 
-    # 6x Kailh Choc V1 Buttons (ALL 100% back copper, zero jumpers, zero Wi-Fi KO!)
+    # 6x Kailh Choc V1 Buttons (ALL 100% back copper, zero jumpers, zero Wi-Fi KO, zero NPTH hits!)
     "SW6": [
-        [P("SW6_2"), (-25.5, -12.00), P("S2_GPIO3")],
+        [P("SW6_1"), (-26.0, -9.5), (-28.5, -12.00), P("S2_GPIO3")],
     ],
     "SW3": [
-        # Stays cleanly at Y = +2.2 (+1.37 mm ABOVE WIFI_KO top Y=+0.5!) -> drops right of WIFI_KO at X=-8.8
-        [P("SW3_1"), (-17.6, 2.2), (-9.0, 2.2), (-8.8, 2.0), (-8.8, -8.2), P("S2_GPIO39")],
+        # Stays cleanly at Y = +2.05 (+1.22 mm ABOVE WIFI_KO top Y=+0.5, +0.68 mm below SW3_STAB1!) -> X=-8.4
+        [P("SW3_2"), (-22.8, 2.85), (-22.0, 2.05), (-9.0, 2.05), (-8.4, 1.45), (-8.4, -7.8), P("S2_GPIO39")],
     ],
     "SW1": [
-        # Routes cleanly over SW2_PEG at Y = +16.2 (below Top GND ring Y=+20.0) -> drops at X=-7.4 (LEFT of SW2_2!)
-        [P("SW1_2"), (14.0, 15.0), (12.8, 16.2), (-6.2, 16.2), (-7.4, 15.0), (-7.4, -10.5), (-8.9, -12.00), P("S2_GPIO37")],
+        # Routes cleanly over SW2_STAB2 (0, +15) at Y = +18.0 -> drops at X=-8.2 (left of SW2_1!), jogs to X=-7.15
+        [P("SW1_1"), (13.1, 16.5), (11.6, 18.0), (-6.7, 18.0), (-8.2, 16.5), (-8.2, 5.2), (-7.15, 4.15), (-7.15, -9.15), (-10.0, -12.00), P("S2_GPIO37")],
     ],
     "SW2": [
-        # Drops straight down at X = -5.7 (RIGHT of SW1 at -7.4!) -> S2_GPIO35 (-14.54)
-        [P("SW2_2"), (-5.7, 5.0), (-5.7, -10.9), (-7.8, -13.0), (-7.8, -13.5), (-8.84, -14.54), P("S2_GPIO35")],
+        # Drops at X = -5.9 (clear of SW2_2!) then X = -5.6 -> S2_GPIO35 (-14.54)
+        [P("SW2_1"), (-5.9, 2.5), (-5.6, 2.2), (-5.6, -10.1), (-10.04, -14.54), P("S2_GPIO35")],
     ],
     "SW5": [
-        [P("SW5_2"), (-5.0, -15.6), (-6.48, -17.08), P("S2_GPIO33")],
+        # Passes cleanly above SW5_STAB2 (0, -4.0) at Y = -1.5 -> drops at X=-4.2 -> S2_GPIO33 (-17.08)
+        [P("SW5_2"), (3.8, -2.5), (2.8, -1.5), (-3.2, -1.5), (-4.2, -2.5), (-4.2, -11.3), (-9.98, -17.08), P("S2_GPIO33")],
     ],
     "SW4": [
-        # Passes cleanly through wide-open center corridor Y = -3.8 (above SW5_PEG, below SW2_1!) -> down right of SW5_2
-        [P("SW4_2"), (14.0, -6.5), (11.3, -3.8), (-3.2, -3.8), (-4.5, -5.1), (-4.5, -10.0), (-2.8, -11.7), (-2.8, -17.2), (-5.22, -19.62), P("S2_GPIO18")],
+        # Passes cleanly through Y = -6.55 (between SW5_PEG & SW5_STAB2, below SW5_2!) -> X=-2.8 -> S2_GPIO18 (-19.62)
+        [P("SW4_1"), (13.1, -8.0), (11.65, -6.55), (-1.8, -6.55), (-2.8, -7.55), (-2.8, -12.4), (-10.02, -19.62), P("S2_GPIO18")],
     ],
 }
 
@@ -256,7 +286,7 @@ def verify_all():
                 segs.append((net, tw, poly[i][0], poly[i][1], poly[i+1][0], poly[i+1][1]))
 
     viols = []
-    mt2t = mt2p = mt2h = mp2p = m_wifi = m_notch = 999.0
+    mt2t = mt2p = mt2h = mp2p = mp2h = m_wifi = m_notch = 999.0
     wx0, wx1, wy0, wy1 = WIFI_KO
 
     for n1, w1, ax, ay, bx, by in segs:
@@ -279,6 +309,16 @@ def verify_all():
         dw = pt_rect_dist(px, py, wx0, wx1, wy0, wy1) - pd / 2.0
         if dw < 0.0:
             viols.append(f"WIFI_KO_PAD {pid}: {dw:.2f}mm")
+        for hn, hx, hy, hd in NPTH_HOLES:
+            dh = math.hypot(px - hx, py - hy) - (pd + hd) / 2.0
+            mp2h = min(mp2h, dh)
+            if dh < MIN_CLEAR_CU:
+                viols.append(f"P2H {pid}<->{hn}: {dh:.2f}mm")
+
+    for hn, hx, hy, hd in NPTH_HOLES:
+        dn = pt_rect_dist(hx, hy, NOTCH_X, 36.0, NOTCH_Y, 36.0) - hd / 2.0
+        if dn < MIN_CLEAR_EDGE:
+            viols.append(f"NOTCH_NPTH {hn}: {dn:.2f}mm")
 
     for jn, p1, p2, jnet in JUMPERS:
         ax, ay = P(p1); bx, by = P(p2)
@@ -511,7 +551,7 @@ def write_routed_svg(path, stats):
     L.append('    <text x="-1.5" y="23.0" text-anchor="middle" font-size="1.35" fill="#4ade80">GND</text>')
     L.append('    <text x="25.19" y="29.4" text-anchor="middle" font-size="1.2" fill="#4ade80">1:GND</text>')
     L.append(f'    <text x="-43" y="45.0" font-size="1.65" fill="#94a3b8">DRC PASS (0 viols): Cu-Cu≥{min(mt2t,mt2p):.2f}mm · Cu-NPTH≥{mt2h:.2f}mm · WiFi KO≥{m_wifi:.2f}mm · Notch≥{m_notch:.2f}mm</text>')
-    L.append('    <text x="-43" y="48.2" font-size="1.65" fill="#94a3b8">CNC Tools: 60° V-bit (isol) · 1/16" endmill (Wi-Fi rubout + 6× Ø3.4mm + notched outline) · 1/32" (48 drills)</text>')
+    L.append(f'    <text x="-43" y="48.2" font-size="1.65" fill="#94a3b8">CNC Tools: 60° V+1/16" (0.15mm Cu) · 1/32" ({len(PADS)} drills) · 1/16" (6×Ø3.4 + 12×Ø1.9mm Choc + notched outline)</text>')
     L.append('    <text x="-43" y="51.4" font-size="1.60" fill="#cbd5e1">B.Cu Colors: ■3V3 ■5V ■GND ■CC1101 SPI/GDO ■SW1-6  |  - - JP1–JP4 Front Wire Bridges (Outside RF/Switches)</text>')
     L.append('  </g>')
     L.append('</svg>')

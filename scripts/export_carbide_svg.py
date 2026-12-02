@@ -19,7 +19,7 @@ router bit and cut depth (zero text, zero silkscreen, zero open paths):
        -> Component & jumper through-holes (Ø 0.95 - 1.20 mm).
   3. op3_endmill_1_16_z1.70mm_drills_choc       (Cyan)
        -> Carbide Create: Pocket | Max Depth = 1.70 mm | Tool: 1/16" endmill
-       -> 6x Kailh Choc V1 center post holes (Ø 3.40 mm).
+       -> 18x Kailh Choc V1 5-pin NPTH holes: 6x Ø3.40 mm center + 12x Ø1.90 mm stabilizers.
   4. op4_endmill_1_8_z1.70mm_board_cutout       (Green, External-SMA)
      op4_endmill_1_16_z1.70mm_board_cutout      (Green, Internal-Antenna notched)
        -> Carbide Create: Contour (Outside/Right + tabs) | Max Depth = 1.70 mm
@@ -96,6 +96,9 @@ def build_carbide_svg(
     if notch_box is not None:
         notch_cu_area = copper_keep.intersection(notch_box).area
         assert notch_cu_area == 0.0, f"Copper found inside 433 MHz notch: {notch_cu_area:.3f} mm²!"
+    for hn, hx, hy, hd in mod.NPTH_HOLES:
+        npth_cu_area = copper_keep.intersection(Point(hx, hy).buffer(hd / 2.0)).area
+        assert npth_cu_area == 0.0, f"Copper overlaps NPTH hole {hn}: {npth_cu_area:.3f} mm²!"
 
     copper_remove = clear_frame.difference(copper_keep)
 
@@ -117,7 +120,7 @@ def build_carbide_svg(
         for hole in poly.interiors:
             loops.append(Polygon(hole))
 
-    # Spot-check even-odd parity on every pad center, trace midpoint, Wi-Fi window center, and remove sample point
+    # Spot-check even-odd parity on every pad, trace midpoint, NPTH hole, Wi-Fi center, and remove poly
     for pid, (px, py, dd, pd, net) in mod.PADS.items():
         pt = Point(px, py)
         cnt = sum(1 for lp in loops if lp.contains(pt))
@@ -130,6 +133,9 @@ def build_carbide_svg(
                 pt = Point(mx, my)
                 cnt = sum(1 for lp in loops if lp.contains(pt))
                 assert cnt % 2 == 0, f"Even-odd error: trace {net} would be removed (cnt={cnt})!"
+    for hn, hx, hy, hd in mod.NPTH_HOLES:
+        cnt = sum(1 for lp in loops if lp.contains(Point(hx, hy)))
+        assert cnt % 2 == 1, f"Even-odd error: NPTH hole {hn} not cleared in op1 (cnt={cnt})!"
     wifi_center = Point(0.5 * (wx0 + wx1), 0.5 * (wy0 + wy1))
     wifi_cnt = sum(1 for lp in loops if lp.contains(wifi_center))
     assert wifi_cnt % 2 == 1, f"Even-odd error: Wi-Fi window center not milled (cnt={wifi_cnt})!"

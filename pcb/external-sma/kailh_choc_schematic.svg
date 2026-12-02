@@ -13,7 +13,7 @@
     .w_gnd { stroke: #22c55e; stroke-width: 2.5; fill: none; }
   </style>
   <text x="30" y="34" class="title">Jarolift 433 MHz Smart Shutter Controller — External-SMA Schematic</text>
-  <text x="30" y="54" class="sub">Wemos/Lolin ESP32-S2 Mini (22×7.5 mm Wi-Fi Copper-Free Window) · E07-M1101D-SMA (3.3V Only!) · 6× Kailh Choc V1</text>
+  <text x="30" y="54" class="sub">Wemos/Lolin ESP32-S2 Mini (22×7.5 mm Wi-Fi Copper-Free Window) · E07-M1101D-SMA (3.3V Only!) · 6× 5-Pin Kailh Choc V1</text>
   <rect x="360" y="95" width="260" height="390" class="blk"/>
   <text x="490" y="122" text-anchor="middle" class="hdr">U1: Wemos ESP32-S2 Mini</text>
   <text x="490" y="139" text-anchor="middle" class="sub">Outer 2×1×8 Rows (J2 &amp; J3)</text>
@@ -61,14 +61,14 @@
   <text x="608" y="255" text-anchor="end" class="pin">GPIO35</text>
   <line x1="620" y1="251" x2="670" y2="251" stroke="#38bdf8" stroke-width="2"/>
   <text x="676" y="255" class="net" fill="#38bdf8">SW4</text>
-  <circle cx="620" cy="289" r="4.5" fill="#f59e0b"/>
+  <circle cx="620" cy="289" r="4.5" fill="#38bdf8"/>
   <text x="608" y="293" text-anchor="end" class="pin">GPIO33</text>
-  <line x1="620" y1="289" x2="670" y2="289" stroke="#f59e0b" stroke-width="2"/>
-  <text x="676" y="293" class="net" fill="#f59e0b">CC_MOSI</text>
-  <circle cx="620" cy="327" r="4.5" fill="#38bdf8"/>
+  <line x1="620" y1="289" x2="670" y2="289" stroke="#38bdf8" stroke-width="2"/>
+  <text x="676" y="293" class="net" fill="#38bdf8">SW1</text>
+  <circle cx="620" cy="327" r="4.5" fill="#f59e0b"/>
   <text x="608" y="331" text-anchor="end" class="pin">GPIO18</text>
-  <line x1="620" y1="327" x2="670" y2="327" stroke="#38bdf8" stroke-width="2"/>
-  <text x="676" y="331" class="net" fill="#38bdf8">SW1</text>
+  <line x1="620" y1="327" x2="670" y2="327" stroke="#f59e0b" stroke-width="2"/>
+  <text x="676" y="331" class="net" fill="#f59e0b">CC_MOSI</text>
   <circle cx="620" cy="365" r="4.5" fill="#f59e0b"/>
   <text x="608" y="369" text-anchor="end" class="pin">GPIO16</text>
   <line x1="620" y1="365" x2="670" y2="365" stroke="#f59e0b" stroke-width="2"/>
@@ -133,7 +133,7 @@
   <line x1="880" y1="175" x2="916" y2="165" stroke="#f8fafc" stroke-width="2"/>
   <circle cx="920" cy="175" r="3" fill="#22c55e"/>
   <line x1="920" y1="175" x2="975" y2="175" class="w_gnd"/>
-  <text x="766" y="168" class="pin">SW1 (Top-Left) → GPIO18</text>
+  <text x="766" y="168" class="pin">SW1 (Top-Left) → GPIO33</text>
   <circle cx="755" cy="225" r="4" fill="#38bdf8"/>
   <line x1="755" y1="225" x2="880" y2="225" class="w_btn"/>
   <circle cx="880" cy="225" r="3" fill="#38bdf8"/>
@@ -172,7 +172,7 @@
   <rect x="35" y="510" width="975" height="145" class="blk"/>
   <text x="55" y="536" class="hdr">Power, Firmware &amp; RF Notes</text>
   <text x="55" y="560" class="pin">• Power: USB-C on U1 OR 5V + GND through rear wall slot to PWR_5V &amp; PWR_GND pads (or Option B desk stand).</text>
-  <text x="55" y="582" class="pin">• CC1101 SPI: SCK=GPIO5, MISO=GPIO39, MOSI=GPIO33, CSN=GPIO16, GDO0=GPIO9, GDO2=GPIO37 (strictly 3.3V!).</text>
-  <text x="55" y="604" class="pin">• Buttons (INPUT_PULLUP, active LOW): SW1=GPIO18, SW2=GPIO3, SW3=GPIO12, SW4=GPIO35, SW5=GPIO7, SW6=GPIO11.</text>
-  <text x="55" y="626" class="pin">• RF Hygiene: 22×7.5 mm 100% copper-free Wi-Fi window behind U1 antenna (0 traces, 0 pads, 0 GND pour). Single front wire: JP1.</text>
+  <text x="55" y="582" class="pin">• CC1101 SPI: SCK=GPIO5, MISO=GPIO39, MOSI=GPIO18, CSN=GPIO16, GDO0=GPIO9, GDO2=GPIO37 (strictly 3.3V!).</text>
+  <text x="55" y="604" class="pin">• Buttons (INPUT_PULLUP, active LOW): SW1=GPIO33, SW2=GPIO3, SW3=GPIO12, SW4=GPIO35, SW5=GPIO7, SW6=GPIO11.</text>
+  <text x="55" y="626" class="pin">• Switches: 5-pin Kailh Choc V1 (18 NPTH holes: 6× Ø3.4 + 12× Ø1.9 mm). 22×7.5 mm bare Wi-Fi window. Single front wire: JP1.</text>
 </svg>

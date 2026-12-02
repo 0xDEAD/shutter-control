@@ -28,7 +28,33 @@ SW_BACK = {
     "SW5": (  0.0, -9.5),  # Front Bot-Mid   (Shutter 2 Down)
     "SW6": (-19.0, -9.5),  # Front Bot-Right (Shutter 3 Down)
 }
-NPTH_HOLES = [(f"{k}_PEG", x, y, 3.40) for k, (x, y) in SW_BACK.items()]
+# Vertical switch orientations (90 deg CCW or 270 deg CW in Front View — 180 deg apart so
+# ALL 6 keycap stems align identically vertically and fit existing 14x14 mm front-plate cutouts!)
+SW_ROT_DEG = {
+    "SW1": 270,
+    "SW2": 270,
+    "SW3":  90,
+    "SW4": 270,
+    "SW5":  90,
+    "SW6":  90,
+}
+
+def choc_back_offset(xf, yf, rot_deg):
+    """Map Front-View (+X right, +Y up) Choc V1 feature -> Back-View (-X_rot, +Y_rot)."""
+    rad = math.radians(rot_deg)
+    xr = xf * math.cos(rad) - yf * math.sin(rad)
+    yr = xf * math.sin(rad) + yf * math.cos(rad)
+    return (round(-xr, 3), round(yr, 3))
+
+# All 18 switch NPTH holes: 6x Ø3.40 mm center boss + 12x Ø1.90 mm side stabilizer pins (±5.50 mm)
+NPTH_HOLES = []
+for k, (cx, cy) in SW_BACK.items():
+    rot = SW_ROT_DEG[k]
+    NPTH_HOLES.append((f"{k}_PEG", cx, cy, 3.40))
+    s1 = choc_back_offset(-5.5, 0.0, rot)
+    s2 = choc_back_offset( 5.5, 0.0, rot)
+    NPTH_HOLES.append((f"{k}_STAB1", round(cx + s1[0], 3), round(cy + s1[1], 3), 1.90))
+    NPTH_HOLES.append((f"{k}_STAB2", round(cx + s2[0], 3), round(cy + s2[1], 3), 1.90))
 
 E07_PINS = {
     "E07_1_GND":  (-13.31, 10.60, "GND"),
@@ -57,8 +83,8 @@ S2_RIGHT = [
     ("S2_VBUS",   "5V"),
     ("S2_GND",    "GND"),
     ("S2_GPIO16", "CC_CSN"),   # CC1101 SPI CSN
-    ("S2_GPIO18", "SW1"),      # Front Top-Left  (Shutter 1 Up)
-    ("S2_GPIO33", "CC_MOSI"),  # CC1101 SPI MOSI
+    ("S2_GPIO18", "CC_MOSI"),  # CC1101 SPI MOSI
+    ("S2_GPIO33", "SW1"),      # Front Top-Left  (Shutter 1 Up)
     ("S2_GPIO35", "SW4"),      # Front Bot-Left  (Shutter 1 Down)
     ("S2_GPIO37", "CC_GDO2"),  # CC1101 GDO2 (RX/IRQ)
     ("S2_GPIO39", "CC_MISO"),  # CC1101 SPI MISO
@@ -72,30 +98,34 @@ for i, (nm, net) in enumerate(S2_RIGHT):
 for nm, (x, y, net) in E07_PINS.items():
     PADS[nm] = (x, y, 0.95, 1.75, net)
 
+# Verified Kailh Choc V1 (PG1350) Front-View electrical pins: Pin1=(0, -5.9), Pin2=(-5.0, -3.8)
 SW_PIN_NETS = {
-    "SW1": ("GND", "SW1"),
-    "SW2": ("GND", "SW2"),
-    "SW3": ("SW3", "GND"),
-    "SW4": ("GND", "SW4"),
-    "SW5": ("GND", "SW5"),
-    "SW6": ("SW6", "GND"),
+    "SW1": ("GND", "SW1"),  # 270 deg -> P1=(+24.9,+9.5)=GND,  P2=(+22.8,+14.5)=SW1
+    "SW2": ("GND", "SW2"),  # 270 deg -> P1=( +5.9,+9.5)=GND,  P2=( +3.8,+14.5)=SW2
+    "SW3": ("SW3", "GND"),  #  90 deg -> P1=(-24.9,+9.5)=SW3,  P2=(-22.8, +4.5)=GND
+    "SW4": ("GND", "SW4"),  # 270 deg -> P1=(+24.9,-9.5)=GND,  P2=(+22.8, -4.5)=SW4
+    "SW5": ("SW5", "GND"),  #  90 deg -> P1=( -5.9,-9.5)=SW5,  P2=( -3.8,-14.5)=GND
+    "SW6": ("SW6", "GND"),  #  90 deg -> P1=(-24.9,-9.5)=SW6,  P2=(-22.8,-14.5)=GND
 }
 for sw, (cx, cy) in SW_BACK.items():
     n1, n2 = SW_PIN_NETS[sw]
-    PADS[f"{sw}_1"] = (cx, cy - 5.9, 1.20, 2.20, n1)
-    PADS[f"{sw}_2"] = (cx - 5.0, cy - 3.8, 1.20, 2.20, n2)
+    rot = SW_ROT_DEG[sw]
+    p1 = choc_back_offset( 0.0, -5.9, rot)
+    p2 = choc_back_offset(-5.0, -3.8, rot)
+    PADS[f"{sw}_1"] = (round(cx + p1[0], 3), round(cy + p1[1], 3), 1.30, 2.25, n1)
+    PADS[f"{sw}_2"] = (round(cx + p2[0], 3), round(cy + p2[1], 3), 1.30, 2.25, n2)
 
 PADS["PWR_5V"]  = ( 16.5, -28.00, 1.00, 2.40, "5V")
 PADS["PWR_GND"] = ( 16.5, -24.50, 1.00, 2.40, "GND")
 PADS["C1_VCC"]  = (-16.5,  18.08, 0.95, 2.00, "3V3")
 PADS["C1_GND"]  = (-16.5,  13.00, 0.95, 2.00, "GND")
 
-# Single straight front-side GND wire JP1 along Y = +1.55 (above WIFI_KO, below SW1/2/3 bodies!)
-# Ties Left GND (-24.0) -> SW2_1 (0.0) -> Right switches (+21.85) -> Main S2/PWR GND (+27.2)
-PADS["JP1_L"]   = (-24.0,   1.55, 1.00, 2.00, "GND")
-PADS["JP1_M"]   = (  0.0,   1.55, 1.00, 2.00, "GND")
-PADS["JP1_R"]   = ( 21.85,  1.55, 1.00, 2.00, "GND")
-PADS["JP1_RR"]  = ( 27.5,   1.55, 1.00, 2.00, "GND")
+# Single straight front-side GND wire JP1 along Y = +1.55 (above WIFI_KO, between top & bottom switch rows!)
+# Ties Left GND (-22.8) -> SW2_1 (+5.9) -> Right switches (+24.9) -> Outer Main GND (+32.4)
+PADS["JP1_L"]   = (-22.8,   1.55, 1.00, 2.00, "GND")
+PADS["JP1_M"]   = (  5.9,   1.55, 1.00, 2.00, "GND")
+PADS["JP1_R"]   = ( 24.9,   1.55, 1.00, 2.00, "GND")
+PADS["JP1_RR"]  = ( 32.7,   1.55, 1.00, 2.00, "GND")
 
 def P(nm):
     return (PADS[nm][0], PADS[nm][1])
@@ -108,58 +138,58 @@ ROUTES = {
         [P("S2_VBUS"), (14.5, -27.24), (15.26, -28.00), P("PWR_5V")],
     ],
 
-    # Right corridor (strictly RIGHT of WIFI_KO X >= +12.0, zero crossings!)
+    # Right corridor (strictly RIGHT of WIFI_KO X >= +12.0, 100% clear of all 18 NPTH switch holes!)
     "CC_MISO": [
-        [P("E07_7_MISO"), (-3.4, 10.60), (-3.4, 14.8), (-2.2, 16.0), (3.1, 16.0), (4.3, 14.8), (4.3, 2.5), (5.8, 1.0), (12.0, 1.0), (12.5, 0.5), (12.5, -8.39), P("S2_GPIO39")],
+        [P("E07_7_MISO"), (-3.4, 10.60), (-3.4, 16.5), (-1.9, 18.0), (8.0, 18.0), (9.5, 16.5), (9.5, 3.0), (11.5, 1.0), (12.8, 1.0), (13.3, 0.5), (13.3, -7.59), P("S2_GPIO39")],
     ],
     "CC_GDO2": [
-        [P("E07_8_GDO2"), (-5.69, 16.4), (-4.4, 17.7), (4.6, 17.7), (5.9, 16.4), (5.9, 3.8), (7.4, 2.3), (12.6, 2.3), (13.8, 1.1), (13.8, -9.63), P("S2_GPIO37")],
+        [P("E07_8_GDO2"), (-5.69, 17.8), (-4.0, 19.5), (9.5, 19.5), (11.0, 18.0), (11.0, 3.8), (12.4, 2.4), (13.7, 2.4), (14.7, 1.4), (14.7, -8.73), P("S2_GPIO37")],
     ],
     "SW4": [
-        [P("SW4_2"), (12.76, -14.54), P("S2_GPIO35")],
-    ],
-    "CC_MOSI": [
-        [P("E07_6_MOSI"), (-8.23, 18.0), (-6.8, 19.4), (6.1, 19.4), (7.5, 18.0), (7.5, 5.1), (9.0, 3.6), (14.8, 3.6), (16.3, 2.1), (16.3, -15.8), (15.02, -17.08), P("S2_GPIO33")],
+        [P("SW4_2"), (22.8, -2.2), (21.6, -1.0), (17.1, -1.0), (16.1, -2.0), (16.1, -12.6), (14.16, -14.54), P("S2_GPIO35")],
     ],
     "SW1": [
-        [P("SW1_2"), (14.0, 11.8), (15.2, 13.0), (21.5, 13.0), (24.0, 10.5), (24.0, -17.2), (21.58, -19.62), P("S2_GPIO18")],
+        [P("SW1_2"), (22.8, 17.5), (23.8, 18.5), (26.6, 18.5), (27.6, 17.5), (27.6, -15.6), (26.12, -17.08), P("S2_GPIO33")],
+    ],
+    "CC_MOSI": [
+        [P("E07_6_MOSI"), (-8.23, 19.4), (-6.6, 21.0), (27.5, 21.0), (29.0, 19.5), (29.0, -18.1), (27.48, -19.62), P("S2_GPIO18")],
     ],
     "CC_CSN": [
-        [P("E07_4_CSN"), (-10.77, 19.6), (-9.2, 21.1), (22.5, 21.1), (25.4, 18.2), (25.4, -18.8), (22.04, -22.16), P("S2_GPIO16")],
+        [P("E07_4_CSN"), (-10.77, 20.8), (-9.1, 22.5), (28.9, 22.5), (30.4, 21.0), (30.4, -20.6), (28.84, -22.16), P("S2_GPIO16")],
     ],
 
-    # Left corridor (strictly LEFT of WIFI_KO X <= -12.0, zero crossings!)
+    # Left corridor (strictly LEFT of WIFI_KO X <= -12.0, 100% clear of all 18 NPTH switch holes!)
     "SW2": [
-        [P("SW2_2"), (-5.0, 2.5), (-6.5, 1.0), (-12.2, 1.0), (-13.15, 0.05), (-13.15, -10.28), P("S2_GPIO3")],
+        [P("SW2_2"), (3.8, 2.0), (2.8, 1.0), (-12.4, 1.0), (-13.3, 0.1), (-13.3, -10.13), P("S2_GPIO3")],
     ],
     "CC_SCK": [
-        [P("E07_5_SCK"), (-8.23, 3.8), (-9.7, 2.3), (-13.2, 2.3), (-14.50, 1.0), (-14.50, -11.47), P("S2_GPIO5")],
+        [P("E07_5_SCK"), (-8.23, 3.8), (-9.6, 2.4), (-13.3, 2.4), (-14.7, 1.0), (-14.7, -11.27), P("S2_GPIO5")],
     ],
     "SW5": [
-        [P("SW5_2"), (-6.5, -14.8), (-6.5, -17.08), P("S2_GPIO7")],
+        [P("SW5_1"), (-5.9, -15.6), (-7.38, -17.08), P("S2_GPIO7")],
     ],
     "CC_GDO0": [
-        [P("E07_3_GDO0"), (-10.77, 5.0), (-12.2, 3.6), (-14.5, 3.6), (-15.85, 2.25), (-15.85, -15.20), P("S2_GPIO9")],
+        [P("E07_3_GDO0"), (-10.77, 5.2), (-12.2, 3.8), (-14.7, 3.8), (-16.1, 2.4), (-16.1, -14.95), P("S2_GPIO9")],
     ],
     "SW6": [
-        [P("SW6_1"), (-19.0, -22.16), P("S2_GPIO11")],
+        [P("SW6_1"), (-24.9, -20.6), (-23.34, -22.16), P("S2_GPIO11")],
     ],
     "SW3": [
-        [P("SW3_1"), (-19.0, 0.5), (-21.8, -2.3), (-21.8, -23.5), (-20.6, -24.70), P("S2_GPIO12")],
+        [P("SW3_1"), (-26.9, 9.5), (-27.8, 8.6), (-27.8, -23.3), (-26.4, -24.70), P("S2_GPIO12")],
     ],
 
-    # Unified GND (100% outside WIFI_KO! JP1 straight horizontal jumper at Y=+1.55 ties all 4 branches!)
+    # Unified GND (100% outside WIFI_KO! Single straight horizontal wire JP1 at Y=+1.55 ties all 4 branches!)
     "GND": [
-        # Left GND: E07_1_GND -> C1_GND -> SW3_2 -> JP1_L -> SW6_2
-        [P("E07_1_GND"), (-16.5, 10.60), P("C1_GND"), (-23.0, 13.00), (-24.0, 12.00), P("SW3_2"), P("JP1_L"), P("SW6_2")],
-        # Right switch GND spine: SW4_1 -> X=+21.85 (+0.72 mm clear of SW4_PEG!) -> JP1_R -> SW1_1
-        [P("SW4_1"), (20.6, -15.4), (21.85, -14.15), (21.85, 1.55), P("JP1_R"), (21.85, 2.6), (20.85, 3.6), P("SW1_1")],
-        # Outer right main GND drop: JP1_RR (+27.2, +1.55) -> PWR_GND -> S2_GND -> SW5_1
-        [P("JP1_RR"), (27.5, -21.0), (24.0, -24.50), P("PWR_GND"), (14.7, -24.50), (14.5, -24.70), P("S2_GND")],
+        # Left GND: E07_1_GND -> C1_GND -> Y=+12.6 (between SW3_PEG & SW3_STAB2!) -> X=-22.24 -> SW3_2 -> JP1_L -> X=-22.24 -> SW6_2
+        [P("E07_1_GND"), (-16.5, 10.60), P("C1_GND"), (-16.9, 12.60), (-21.8, 12.60), (-22.24, 12.16), (-22.24, 5.06), P("SW3_2"), P("JP1_L"), (-22.8, -5.0), (-22.24, -5.56), (-22.24, -13.94), P("SW6_2")],
         # SW2_1 -> JP1_M
         [P("SW2_1"), P("JP1_M")],
-        # SW5_1 -> S2_GND (100% below WIFI_KO!)
-        [P("SW5_1"), (0.0, -23.2), (1.5, -24.70), P("S2_GND")],
+        # Right switch GND spine: SW1_1 -> JP1_R -> SW4_1
+        [P("SW1_1"), P("JP1_R"), P("SW4_1")],
+        # Outer right main GND drop: JP1_RR (+32.7, +1.55) -> PWR_GND -> S2_GND -> SW5_2
+        [P("JP1_RR"), (32.7, -22.0), (30.2, -24.50), P("PWR_GND"), (14.7, -24.50), (14.5, -24.70), P("S2_GND")],
+        # SW5_2 -> S2_GND (100% below WIFI_KO!)
+        [P("SW5_2"), (-3.8, -23.2), (-2.3, -24.70), P("S2_GND")],
     ],
 }
 
@@ -204,7 +234,7 @@ def verify_all():
             for i in range(len(poly) - 1):
                 segs.append((net, tw, poly[i][0], poly[i][1], poly[i+1][0], poly[i+1][1]))
     viols = []
-    mt2t = mt2p = mt2h = mp2p = m_wifi = 999.0
+    mt2t = mt2p = mt2h = mp2p = mp2h = m_wifi = 999.0
     wx0, wx1, wy0, wy1 = WIFI_KO
 
     for n1, w1, ax, ay, bx, by in segs:
@@ -220,6 +250,11 @@ def verify_all():
         dw = pt_rect_dist(px, py, wx0, wx1, wy0, wy1) - pd / 2.0
         if dw < MIN_CLEAR_CU:
             viols.append(f"WIFI_KO_PAD {pid}: {dw:.2f}mm")
+        for hn, hx, hy, hd in NPTH_HOLES:
+            dh = math.hypot(px - hx, py - hy) - (pd + hd) / 2.0
+            mp2h = min(mp2h, dh)
+            if dh < MIN_CLEAR_CU:
+                viols.append(f"P2H {pid}<->{hn}: {dh:.2f}mm")
 
     ax, ay = P("JP1_L"); bx, by = P("JP1_R")
     if seg_rect_dist(ax, ay, bx, by, wx0, wx1, wy0, wy1) < 1.0:
@@ -410,11 +445,11 @@ def write_routed_svg(path, drc_stats):
     L.append('  </g>')
 
     L.append('  <g id="annotations" font-family="monospace">')
-    L.append('    <text x="0" y="-48.2" text-anchor="middle" font-size="2.1" font-weight="bold" fill="#f8fafc">70×70 mm Routed External-SMA PCB (100% Copper-Free Wi-Fi Window · B.Cu)</text>')
+    L.append('    <text x="0" y="-48.2" text-anchor="middle" font-size="2.1" font-weight="bold" fill="#f8fafc">70×70 mm Routed External-SMA PCB (5-Pin Choc · Wi-Fi Clear · B.Cu)</text>')
     L.append('    <text x="-9.5" y="-42.0" text-anchor="middle" font-size="1.7" fill="#fef08a">SMA</text>')
     L.append('    <text x="0" y="39.4" text-anchor="middle" font-size="1.7" fill="#e2e8f0">USB-C</text>')
     L.append(f'    <text x="-43" y="44.2" font-size="1.70" fill="#94a3b8">DRC PASS (0 viols): Cu-Cu≥{min(mt2t,mt2p):.2f}mm · NPTH≥{mt2h:.2f}mm · Wi-Fi KO≥{m_wifi:.2f}mm (22×7.5mm bare FR4)</text>')
-    L.append('    <text x="-43" y="47.2" font-size="1.70" fill="#94a3b8">Tools: 60° V-bit + 1/16" (0.15mm copper remove) · 1/32" (42 drills) · 1/16" (6× Ø3.4mm) · 1/8" (70×70)</text>')
+    L.append(f'    <text x="-43" y="47.2" font-size="1.70" fill="#94a3b8">Tools: 60° V+1/16" (0.15mm Cu) · 1/32" ({len(PADS)} drills) · 1/16" (6×Ø3.4 + 12×Ø1.9mm Choc) · 1/8" (70×70)</text>')
     L.append('  </g>')
     L.append('</svg>')
 
@@ -438,7 +473,7 @@ def write_schematic_svg(path):
     L.append('    .w_gnd { stroke: #22c55e; stroke-width: 2.5; fill: none; }')
     L.append('  </style>')
     L.append('  <text x="30" y="34" class="title">Jarolift 433 MHz Smart Shutter Controller — External-SMA Schematic</text>')
-    L.append('  <text x="30" y="54" class="sub">Wemos/Lolin ESP32-S2 Mini (22×7.5 mm Wi-Fi Copper-Free Window) · E07-M1101D-SMA (3.3V Only!) · 6× Kailh Choc V1</text>')
+    L.append('  <text x="30" y="54" class="sub">Wemos/Lolin ESP32-S2 Mini (22×7.5 mm Wi-Fi Copper-Free Window) · E07-M1101D-SMA (3.3V Only!) · 6× 5-Pin Kailh Choc V1</text>')
 
     L.append('  <rect x="360" y="95" width="260" height="390" class="blk"/>')
     L.append('  <text x="490" y="122" text-anchor="middle" class="hdr">U1: Wemos ESP32-S2 Mini</text>')
@@ -458,8 +493,8 @@ def write_schematic_svg(path):
         ("GPIO39", "CC_MISO", "#f59e0b"),
         ("GPIO37", "CC_GDO2", "#f59e0b"),
         ("GPIO35", "SW4",     "#38bdf8"),
-        ("GPIO33", "CC_MOSI", "#f59e0b"),
-        ("GPIO18", "SW1",     "#38bdf8"),
+        ("GPIO33", "SW1",     "#38bdf8"),
+        ("GPIO18", "CC_MOSI", "#f59e0b"),
         ("GPIO16", "CC_CSN",  "#f59e0b"),
         ("GND",    "GND",     "#22c55e"),
         ("VBUS",   "5V",      "#f97316"),
@@ -504,7 +539,7 @@ def write_schematic_svg(path):
     L.append('  <text x="882" y="122" text-anchor="middle" class="hdr">SW1–SW6: Kailh Choc V1</text>')
     L.append('  <text x="882" y="139" text-anchor="middle" class="sub">Active-Low (Internal 45k Pull-Up)</text>')
     sw_list = [
-        ("SW1 (Top-Left)", "GPIO18"), ("SW2 (Top-Mid)", "GPIO3"), ("SW3 (Top-Right)", "GPIO12"),
+        ("SW1 (Top-Left)", "GPIO33"), ("SW2 (Top-Mid)", "GPIO3"), ("SW3 (Top-Right)", "GPIO12"),
         ("SW4 (Bot-Left)", "GPIO35"), ("SW5 (Bot-Mid)", "GPIO7"), ("SW6 (Bot-Right)", "GPIO11"),
     ]
     L.append('  <line x1="975" y1="168" x2="975" y2="445" class="w_gnd"/>')
@@ -522,9 +557,9 @@ def write_schematic_svg(path):
     L.append('  <rect x="35" y="510" width="975" height="145" class="blk"/>')
     L.append('  <text x="55" y="536" class="hdr">Power, Firmware &amp; RF Notes</text>')
     L.append('  <text x="55" y="560" class="pin">• Power: USB-C on U1 OR 5V + GND through rear wall slot to PWR_5V &amp; PWR_GND pads (or Option B desk stand).</text>')
-    L.append('  <text x="55" y="582" class="pin">• CC1101 SPI: SCK=GPIO5, MISO=GPIO39, MOSI=GPIO33, CSN=GPIO16, GDO0=GPIO9, GDO2=GPIO37 (strictly 3.3V!).</text>')
-    L.append('  <text x="55" y="604" class="pin">• Buttons (INPUT_PULLUP, active LOW): SW1=GPIO18, SW2=GPIO3, SW3=GPIO12, SW4=GPIO35, SW5=GPIO7, SW6=GPIO11.</text>')
-    L.append('  <text x="55" y="626" class="pin">• RF Hygiene: 22×7.5 mm 100% copper-free Wi-Fi window behind U1 antenna (0 traces, 0 pads, 0 GND pour). Single front wire: JP1.</text>')
+    L.append('  <text x="55" y="582" class="pin">• CC1101 SPI: SCK=GPIO5, MISO=GPIO39, MOSI=GPIO18, CSN=GPIO16, GDO0=GPIO9, GDO2=GPIO37 (strictly 3.3V!).</text>')
+    L.append('  <text x="55" y="604" class="pin">• Buttons (INPUT_PULLUP, active LOW): SW1=GPIO33, SW2=GPIO3, SW3=GPIO12, SW4=GPIO35, SW5=GPIO7, SW6=GPIO11.</text>')
+    L.append('  <text x="55" y="626" class="pin">• Switches: 5-pin Kailh Choc V1 (18 NPTH holes: 6× Ø3.4 + 12× Ø1.9 mm). 22×7.5 mm bare Wi-Fi window. Single front wire: JP1.</text>')
     L.append('</svg>')
     Path(path).write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"Wrote schematic SVG: {path}")
